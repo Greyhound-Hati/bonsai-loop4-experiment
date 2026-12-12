@@ -52,10 +52,13 @@ jobs:
       - name: Compile reference and patched runtime; package only after both succeed
         shell: pwsh
         run: ./scripts/build-ci.ps1
-      - name: Upload compiled test artifact
+      - name: Upload build evidence only (never binaries)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Bonsai-Loop4-v0.1.0-win-x64-cuda13.3-UNVALIDATED
-          path: .build-work/package/
+          name: Bonsai-Loop4-v0.1.0-compile-evidence
+          path: |
+            .build-work/package/BUILD-INFO.txt
+            .build-work/package/SHA256SUMS.json
+            .build-work/package/source.patch
           if-no-files-found: error
           retention-days: 7
