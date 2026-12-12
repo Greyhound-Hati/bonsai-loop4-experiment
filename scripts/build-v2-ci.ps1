@@ -126,6 +126,9 @@ foreach ($f in @('BenchmarkJson.cs','Campaign-Core.psm1','Campaign-Engine.psm1',
 }
 foreach ($d in @('web','bank')) { Copy-Item -LiteralPath (Join-Path $Root ('benchmark-lab/'+$d)) -Destination $Bench -Recurse }
 Copy-Item -LiteralPath (Join-Path $Root 'desktop/assets/BonsaiLoopLab.ico') -Destination $Bench
+$Research = Join-Path $Pkg 'research-r2'
+New-Item -ItemType Directory ($Research+'/research_ext') | Out-Null
+Copy-Item -LiteralPath (Join-Path $Root 'research-r2/research_ext/candidates.json') -Destination ($Research+'/research_ext')
 $Diag = Join-Path $Pkg 'diagnostics-package'
 New-Item -ItemType Directory ($Diag+'/examples') | Out-Null
 Copy-Item -LiteralPath (Join-Path $Root 'diagnostics-package/examples/diagnostics-settings.json') -Destination ($Diag+'/examples')

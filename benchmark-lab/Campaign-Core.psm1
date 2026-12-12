@@ -30,7 +30,7 @@ function Read-BdbJson([string]$Path,[long]$MaxBytes=32MB){
 function Confirm-BdbKit {
     $manifest=@(Read-BdbJson (Join-Path $script:HomeDir 'SHA256SUMS.json'))
     # Manifest is integrity evidence, not a publisher signature. Workflows may be relocated by Hati.
-    $required=@('BenchmarkJson.cs','Campaign-Core.psm1','Campaign-Engine.psm1','CampaignGuard.cs','Diagnostics-Bridge.psm1','LocalHttp.cs','Run-Campaign.ps1','Runtime-Bridge.ps1','Start-BenchmarkLab.ps1','bank/diagnostic-v1.json','web/app.js','web/index.html','web/style.css','../diagnostics-package/examples/diagnostics-settings.json')
+    $required=@('BenchmarkJson.cs','Campaign-Core.psm1','Campaign-Engine.psm1','CampaignGuard.cs','Diagnostics-Bridge.psm1','LocalHttp.cs','Run-Campaign.ps1','Runtime-Bridge.ps1','Start-BenchmarkLab.ps1','bank/diagnostic-v1.json','web/app.js','web/index.html','web/style.css','../diagnostics-package/examples/diagnostics-settings.json','../research-r2/research_ext/candidates.json')
     # Parent runtime package verifies canonical profiles in the packaged layout.
     $required+=@(Get-ChildItem -LiteralPath (Join-Path (Split-Path -Parent $script:HomeDir) 'profiles') -File -Filter '*.json'|ForEach-Object{'../profiles/'+$_.Name})
     foreach($name in $required){$entry=@($manifest|Where-Object{$_.path -ceq $name});if($entry.Count -ne 1){throw "Missing or ambiguous kit manifest entry: $name"};$path=Join-Path $script:HomeDir $name;Assert-LabPath $path;if((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $entry[0].sha256){throw "Kit file hash mismatch: $name"}}
@@ -39,7 +39,13 @@ function Get-BdbId { 'campaign-'+[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfff
 function Get-BdbCampaignPath([string]$Root,[string]$Id){if($Id -cnotmatch '^campaign-[0-9]{8}T[0-9]{9}Z-[a-f0-9]{8}$'){throw 'Invalid campaign ID'};$p=Join-Path $Root $Id;if(Test-Path -LiteralPath $p){Assert-LabPath $p};return $p}
 function Get-BdbTemplate([string]$Name){if($Name -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_-]{0,80}$'){throw 'Invalid template name'};Read-BdbJson (Join-Path (Split-Path -Parent $script:HomeDir) ('profiles/'+$Name+'.json'))}
 function Get-BdbCatalog {
-    [pscustomobject]@{profiles=@(Get-ChildItem -LiteralPath (Join-Path (Split-Path -Parent $script:HomeDir) 'profiles') -File -Filter '*.json'|Sort-Object Name|ForEach-Object{[pscustomobject]@{name=$_.BaseName;profile=(Read-BdbJson $_.FullName)}});suites=$script:Suites;categories=$script:Categories;bank_version='diagnostic-v1.1';bank_sha256=(Get-FileHash (Join-Path $script:HomeDir 'bank/diagnostic-v1.json') -Algorithm SHA256).Hash.ToLowerInvariant()}
+    $research = Read-BdbJson (Join-Path (Split-Path -Parent $script:HomeDir) 'research-r2/research_ext/candidates.json')
+    if($research.schema_version -ne 1){throw 'Unsupported research capability catalogue schema'}
+    # Source availability is not native GPU support. Until acceptance, never expose these as executable.
+    $researchRows=@($research.candidates|ForEach-Object{
+        [pscustomobject]@{id=$_.id;group=$_.group;requires=@($_.requires);status='unverified';available=$false}
+    })
+    [pscustomobject]@{research_candidates=$researchRows;profiles=@(Get-ChildItem -LiteralPath (Join-Path (Split-Path -Parent $script:HomeDir) 'profiles') -File -Filter '*.json'|Sort-Object Name|ForEach-Object{[pscustomobject]@{name=$_.BaseName;profile=(Read-BdbJson $_.FullName)}});suites=$script:Suites;categories=$script:Categories;bank_version='diagnostic-v1.1';bank_sha256=(Get-FileHash (Join-Path $script:HomeDir 'bank/diagnostic-v1.json') -Algorithm SHA256).Hash.ToLowerInvariant()}
 }
 function Assert-BdbArray($Value,[int]$Max,[string]$Name,[int]$Min=1){if($Value -isnot [array] -or $Value.Count -lt $Min -or $Value.Count -gt $Max){throw "$Name must be array with $Min..$Max entries"}}
 function Assert-BdbBool($Value,[string]$Name){if($Value -isnot [bool]){throw "$Name must be boolean"}}

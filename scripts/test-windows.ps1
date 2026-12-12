@@ -14,6 +14,7 @@ $p=Read-LabJson (Join-Path $Root 'profiles/loop4.json');$p.speculation.type='ngr
 $p=Read-LabJson (Join-Path $Root 'profiles/loop4.json');$p.cuda.batch_invariant=$true;Check ((Resolve-LabProfile $p).Env['GGML_CUDA_BATCH_INVARIANT'] -eq '1') 'Presence-only flag on'
 $tmp=Join-Path ([IO.Path]::GetTempPath()) ('bonsai-test-'+[Guid]::NewGuid().ToString('N'));New-Item -ItemType Directory $tmp|Out-Null
 try{
+    Check ((Get-RecordBytes $tmp) -eq 0) 'Empty directory quota base case'
     $p=Read-LabJson (Join-Path $Root 'profiles/disabled.json');$p.logging.diagnostic_budget_mib=1;$r=Resolve-LabProfile $p
     $m=[ordered]@{run_id=$null;status=$null;started_utc=$null;ended_utc=$null};$rec=New-Recorder $tmp 'mock' $r $m 64MB;$rec.Expected=1000
     for($i=0;$i -lt 1000;$i++){

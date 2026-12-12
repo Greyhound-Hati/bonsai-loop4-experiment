@@ -10,6 +10,19 @@ Import-Module (Join-Path $root 'Diagnostics-Bridge.psm1') -Global -Force
 Import-Module (Join-Path $root 'Campaign-Engine.psm1') -Global -Force
 Add-Type -Path (Join-Path $root 'CampaignGuard.cs');Add-Type -Path (Join-Path $root 'LocalHttp.cs')
 Confirm-BdbKit;Write-Host 'PASS: required source manifest checks'
+$catalog=Get-BdbCatalog
+Check ($catalog.research_candidates.Count -eq 30) 'All R2 candidates visible with source provenance'
+Check (@($catalog.research_candidates|Where-Object available).Count -eq 0) 'No unverified candidates enabled'
+$journal=Join-Path ([IO.Path]::GetTempPath()) ('bonsai-journal-'+[Guid]::NewGuid().ToString('N'))
+[void](New-Item -ItemType Directory -Path $journal)
+try{
+    $limits=Get-BdbDiagnosticLimits
+    Check ($limits.CampaignDefault -eq 256MB -and $limits.RootLimit -eq 1GB) 'D1 campaign and aggregate limits'
+    Write-BdbCriticalEvent $journal (Get-BdbFailureCode 'HTTP task timeout') 'measured' 'Synthetic smoke failure' 'q0001' 'run-test' 'req-test'
+    $row=(Read-BdbRows (Join-Path $journal 'critical.jsonl'))
+    Check ($row.code -eq 'HTTP_TIMEOUT' -and $row.request_id -eq 'req-test' -and $row.cause_status -eq 'unverified') 'D1 durable bounded failure journal and request correlation'
+}finally{Remove-Item -LiteralPath $journal -Recurse -Force}
+
 $base=Read-BdbJson (Join-Path $root 'base-profile.json')
 $s=[pscustomobject][ordered]@{schema_version=1;title='Host test';strategy='layer_sweep';base=$base;profiles=@();ranges=@([pscustomobject]@{first=0;last=63});passes=@(2);strengths=@(0.125);modes=@('residual');contrasts=@(0);decay=$false;variations=@();max_configurations=64;suites=@('screening');split='screen';variants=1;repeats=1;seed=42;max_tokens=256;thinking='default';context_targets=@(2048);max_hours=8;timeout_seconds=180;cooldown_seconds=10;logging='standard';storage_mib=1024;keep_awake=$false;retain=8;baseline_drift=$true}
 $p=New-BdbPlan $s;Check ($p.candidate_count -eq 64) '64 individual layers';Check ($p.queue.Count -eq 67) 'reference, disabled, 64 candidates, drift';Check ($p.cases.Count -eq 32) '32-case screen';Check ($p.planned_requests -eq 2144) 'expected requests';Check ($p.profiles[0].profile.binary -eq 'baseline') 'stock reference first';Check (@($p.profiles|Where-Object {$_.role -eq 'candidate' -and $_.depth -ne 65}).Count -eq 0) 'single additional visit';$p2=New-BdbPlan $s;Check ((Convert-BdbJson $p.queue) -ceq (Convert-BdbJson $p2.queue)) 'reproducible queue';Check ((Convert-BdbJson $p.cases) -ceq (Convert-BdbJson $p2.cases)) 'reproducible fixtures'

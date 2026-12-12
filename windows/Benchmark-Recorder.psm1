@@ -13,7 +13,13 @@ function Save-RecordJson([string]$Path,$Object) {
 }
 function New-RecordId([string]$Prefix) { $Prefix+'-'+[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')+'-'+[Guid]::NewGuid().ToString('N').Substring(0,8) }
 function Get-RecordValue($Object,[string]$Name){if($null -ne $Object -and $null -ne $Object.PSObject.Properties[$Name]){$Object.$Name}}
-function Get-RecordBytes([string]$Folder){[long](Get-ChildItem -LiteralPath $Folder -File -Recurse -Force | Measure-Object Length -Sum).Sum}
+function Get-RecordBytes([string]$Folder){
+    # Windows PowerShell 5.1 returns no Measure-Object property result for an empty pipeline.
+    [long]$bytes=0
+    Assert-LabPath $Folder
+    foreach($f in Get-ChildItem -LiteralPath $Folder -File -Recurse -Force){ $bytes += [long]$f.Length }
+    return $bytes
+}
 function Assert-RecordQuota($Recorder,[long]$Reserve=0) {
     # Account for raw+archive temporary coexistence. No automatic deletion.
     $used=Get-RecordBytes $Recorder.Campaign
