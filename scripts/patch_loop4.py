@@ -32,6 +32,10 @@ def transform(original):
     if any('bonsai_lab' in s or 'bonsai_loop4' in s for s in original.values()):
         raise ValueError('Already patched')
     plan_code = (ROOT / 'scripts/loop_plan.inc').read_text(encoding='utf-8')
+    diag_code = (ROOT / 'diagnostics-package/runtime/bonsai_diag.hpp').read_text(encoding='utf-8')
+    if not diag_code.startswith('#pragma once\n'):
+        raise ValueError('D1 header envelope changed')
+    plan_code += '\n' + diag_code.removeprefix('#pragma once\n')
     h = replace_once(h, '#define LLAMA_MAX_LAYERS  512\n', '#define LLAMA_MAX_LAYERS  512\n\n'+plan_code+'\n', 'plan parser')
     h = replace_once(h, '    uint32_t n_layer_all;', '''    uint32_t n_layer_all;
     bonsai_lab::plan bonsai_plan{};
@@ -49,6 +53,7 @@ def transform(original):
         config = std::string("28:31:R:1,") + legacy + ":0";
     }
     if (!config.empty()) {
+        if (bonsai_diag::level() >= 2) bonsai_diag::stage("model_load", "");
         if (hparams.n_layer_all != 64 || hparams.n_layer_nextn != 0 ||
             hparams.n_layer_decision != 0 || hparams.n_expert != 0 ||
             ml.ftype != LLAMA_FTYPE_MOSTLY_PTQ1_0 ||
@@ -79,6 +84,8 @@ void llama_model_qwen35::load_arch_tensors''', 'architecture metadata')
     ggml_tensor * lab_first_output = nullptr;''', 'block graph state')
     q = replace_once(q, '        res->t_layer_inp[il] = inpL;', '''        const auto & lab = hparams.bonsai_plan.visits[il];
         const bool lab_active = hparams.bonsai_plan.count != 0;
+        // This is a graph-construction marker, never evidence of execution.
+        if (lab_active) bonsai_diag::graph_layer(il, lab.physical, lab.pass, lab.strength);
         if (lab_active && lab.first) {
             if (lab.euler) lab_block_input = inpL;
             if (lab.pass == 0) lab_first_output = nullptr;
@@ -138,8 +145,14 @@ void llama_model_qwen35::load_arch_tensors''', 'architecture metadata')
             if (!b.ffn_down || !b.attn_norm || !out || b.ffn_down != a.ffn_down ||
                 b.attn_norm != a.attn_norm || b.ffn_up != a.ffn_up || b.ffn_gate != a.ffn_gate ||
                 b.attn_post_norm != a.attn_post_norm || b.wqkv != a.wqkv || b.wq != a.wq ||
-                b.wk != a.wk || b.wv != a.wv || b.wo != a.wo || b.ssm_out != a.ssm_out)
+                b.wk != a.wk || b.wv != a.wv || b.wo != a.wo || b.ssm_out != a.ssm_out) {
+                bonsai_diag::failure("loop_engine", "TENSOR_ALIAS_INVALID", "model_load",
+                    "shared_weights", "alias_validation", "CPU", "", "llama-model.cpp",
+                    "Logical descriptor did not point to required physical tensors",
+                    "non-null matching physical aliases", "missing or different pointer",
+                    "", int(dst), int(src), v.pass);
                 throw std::runtime_error("Loop Lab tensor alias validation failed");
+            }
             recurrent += hparams.is_recr(dst) ? 1 : 0;
             LLAMA_LOG_INFO("Bonsai visit %u physical %u pass %u mode %s strength %.8g contrast %.8g\\n",
                 dst, src, v.pass + 1, v.euler ? "Euler" : "residual", double(v.strength), double(v.contrast));

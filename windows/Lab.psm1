@@ -161,6 +161,7 @@ function Start-LabChild($Resolved,$Verified) {
     $scratch=Join-Path $script:VersionRoot 'scratch';if(-not(Test-Path -LiteralPath $scratch)){New-Item -ItemType Directory -Path $scratch | Out-Null};Assert-LabPath $scratch
     $envMap=[System.Collections.Generic.Dictionary[string,string]]::new();foreach($k in $Resolved.Env.Keys){$envMap[$k]=$Resolved.Env[$k]}
     $envMap['PATH']="$bin;$($Verified.Cuda);$env:SystemRoot\System32;$env:SystemRoot"
+    if($Resolved.Profile.logging.mode -eq 'diagnostic'){$envMap['BONSAI_DIAG_LEVEL']='3'}
     foreach($k in @('LLAMA_CACHE','CUDA_CACHE_PATH','TEMP','TMP')){$envMap[$k]=$scratch}
     $empty=[System.Collections.Generic.Dictionary[string,string]]::new();$gpu=$null;$server=$null;$client=$null
     try {

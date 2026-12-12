@@ -68,7 +68,7 @@ try{
         $manifest=[ordered]@{schema_version=1;queue_id=$e.id;run_id=$e.run_id;attempt=$e.attempt;stage=$e.stage;name=$e.name;role=$e.role;profile_sha256=$resolved.Hash;profile=$resolved.Profile;argv=$resolved.Args;environment=$resolved.Env;logical_depth=$resolved.Depth;attention_visits=$resolved.Attention;recurrent_visits=$resolved.Recurrent;runtime_manifest_sha256=$verified.ManifestHash;model_sha256=$verified.ModelHash;expected_requests=$cases.Count*$s.repeats;started_utc=[DateTime]::UtcNow.ToString('o');ended_utc=$null;status='running';binary_sha256=$null;error=$null}
         Save-BdbJson (Join-Path $run 'manifest.json') $manifest
         [IO.File]::WriteAllText((Join-Path $run 'gpu.csv'),"sample_utc,device_timestamp,memory_used_mib,memory_free_mib,temperature_c,gpu_util_percent,power_w,clock_sm_mhz,clock_mem_mhz`n",[Text.UTF8Encoding]::new($false))
-        $sw=[Diagnostics.Stopwatch]::StartNew();$samples=[Collections.Generic.List[object]]::new();$peaks=[pscustomobject]@{count=0;peak_vram=$null;min_free=$null;peak_temp=$null;dropped=0};$session=$null;$fatal=$null;$runStatus='complete';$done=0;$progressAt=-10000L;$r=$null;$phase='startup'
+        $sw=[Diagnostics.Stopwatch]::StartNew();$samples=[Collections.Generic.List[object]]::new();$peaks=[pscustomobject]@{count=0;peak_vram=$null;min_free=$null;peak_temp=$null;dropped=0};$session=$null;$fatal=$null;$runStatus='complete';$done=0;$progressAt=-10000L;$r=$null;$diag='';$phase='startup'
         try{
             $guard.SetPhaseLimit(120);$session=Start-LabChild $resolved $verified;$guard.Attach($session.Gpu);$manifest.binary_sha256=$session.ExeHash;Save-BdbJson (Join-Path $run 'manifest.json') $manifest
             $guard.SetPhaseLimit(620);$tick={Assert-BdbActive $guard $session;Drain-BdbGpu $session $samples}.GetNewClosure();Wait-LabReady $session $tick;$guard.SetPhaseLimit(0)
@@ -101,7 +101,9 @@ try{
         }
         if($fatal){
             $request=if($null -ne $r){$r.row.request_id}else{''}
-            Write-BdbCriticalEvent $dir (Get-BdbFailureCode $fatal) $phase $fatal $e.id $e.run_id $request
+            $native=Get-BdbNativeFailure ([string]$diag)
+            $code=if($null -ne $native){$native.code}else{Get-BdbFailureCode $fatal}
+            Write-BdbCriticalEvent $dir $code $phase $fatal $e.id $e.run_id $request $native
         }
         # Release GPU before compression/scoring/reporting. A partial failure never overwrites earlier data.
         $raw=Join-Path $run 'transcripts.jsonl.partial';if((Test-Path -LiteralPath $raw) -and $runStatus -ne 'interrupted'){try{$len=(Get-Item -LiteralPath $raw).Length;Assert-BdbQuota $dir $budget ($len+[long]($len/100)+1MB);Compress-RecordFile $raw (Join-Path $run 'transcripts.jsonl.gz')}catch{if(!$fatal){$fatal=$_.Exception.Message};if($fatal -match 'BDB_QUOTA|BDB_STOP_REQUESTED|BDB_DEADLINE'){$runStatus='interrupted'}else{$runStatus='failed'}}}

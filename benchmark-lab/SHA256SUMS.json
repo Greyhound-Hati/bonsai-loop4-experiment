@@ -217,7 +217,7 @@
   },
   {
     "path": "Diagnostics-Bridge.psm1",
-    "sha256": "08e82ca34df52ece5cc8551bcf2c7dc7399ceed2e6c6cc5e187370af2c1cb58d"
+    "sha256": "74b424869c824523d0d058fa70f880672bb23bad9529d7957dfa2e3452100a34"
   },
   {
     "path": "LocalHttp.cs",
@@ -225,7 +225,7 @@
   },
   {
     "path": "Run-Campaign.ps1",
-    "sha256": "ae43f6fa1aa181dd229be217d55f44460892b8d5180a2ed19af36e15a813cb35"
+    "sha256": "c6a5fa1b7b2ea8f41535be793ad8fb0ad3ba693a0b0c6ef3178072b6d2fad341"
   },
   {
     "path": "Runtime-Bridge.ps1",
@@ -241,7 +241,7 @@
   },
   {
     "path": "web/app.js",
-    "sha256": "f8947b9431034a0b4f97e2aeaa895191b4cc8e06118f536b2a2225c391f07be0"
+    "sha256": "633f006403d85fd3a16a7e9fdde360681193cce8b1ecd2458f8e4b44ab9392cd"
   },
   {
     "path": "web/index.html",

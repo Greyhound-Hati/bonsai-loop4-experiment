@@ -28,11 +28,27 @@ function Get-BdbFailureCode([string]$Message) {
       default {return 'UNKNOWN_FAILURE'}
     }
 }
-function Write-BdbCriticalEvent([string]$Directory,[string]$Code,[string]$Stage,[AllowEmptyString()][string]$Message,[string]$Queue,[string]$Run,[string]$Request='') {
+function Get-BdbNativeFailure([AllowEmptyString()][string]$Text){
+    # Child.Diagnostics labels streams separately. Only the structured stderr
+    # diagnostic is accepted; graph markers and model output cannot become failure evidence.
+    foreach($line in $Text.Split("`n")){
+        $match=[regex]::Match($line.TrimEnd("`r"),'^\S+ stderr BONSAI_DIAG_V1 (\{.{1,14000}\})$')
+        if(!$match.Success){continue}
+        try{
+            $payload=$match.Groups[1].Value
+            [BonsaiBenchmark.JsonGuard]::Check($payload)
+            $v=ConvertFrom-Json -InputObject $payload
+            if($v.schema_version -ne 1 -or $v.severity -cnotin @('ERROR','FATAL') -or $v.code -cnotin @('TENSOR_ALIAS_INVALID','GRAPH_EXEC_FAILED','GPU_DEVICE_LOST')){continue}
+            if($v.data -isnot [pscustomobject]){continue}
+            return $v
+        } catch {continue}
+    }
+}
+function Write-BdbCriticalEvent([string]$Directory,[string]$Code,[string]$Stage,[AllowEmptyString()][string]$Message,[string]$Queue,[string]$Run,[string]$Request='',[AllowNull()]$Native=$null) {
     try {
         $messageLimit=[Math]::Min(1200,$Message.Length)
-        $data=[ordered]@{schema_version=1;utc=[DateTime]::UtcNow.ToString('o');code=$Code;phase=$Stage;queue_id=$Queue;run_id=$Run;request_id=$Request;message=$Message.Substring(0,$messageLimit);cause_status='unverified'}
-        $bytes=[Text.UTF8Encoding]::new($false).GetBytes((ConvertTo-Json -InputObject $data -Compress)+"`n")
+        $data=[ordered]@{schema_version=1;utc=[DateTime]::UtcNow.ToString('o');code=$Code;phase=$Stage;queue_id=$Queue;run_id=$Run;request_id=$Request;message=$Message.Substring(0,$messageLimit);observed_native=$Native;cause_status='unverified'}
+        $bytes=[Text.UTF8Encoding]::new($false).GetBytes((ConvertTo-Json -InputObject $data -Depth 12 -Compress)+"`n")
         if($bytes.Length -gt $script:Limits.Event){throw 'Event envelope exhausted'}
         $path=Join-Path $Directory 'critical.jsonl'
         Assert-LabPath $Directory
@@ -45,4 +61,4 @@ function Write-BdbCriticalEvent([string]$Directory,[string]$Code,[string]$Stage,
         } finally { $f.Dispose() }
     } catch {throw ('BDB_DIAG_EVIDENCE: '+$_.Exception.Message)}
 }
-Export-ModuleMember -Function Get-BdbDiagnosticLimits,Get-BdbFailureCode,Write-BdbCriticalEvent
+Export-ModuleMember -Function Get-BdbDiagnosticLimits,Get-BdbFailureCode,Get-BdbNativeFailure,Write-BdbCriticalEvent

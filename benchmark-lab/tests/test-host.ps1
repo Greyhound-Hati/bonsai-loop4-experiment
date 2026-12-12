@@ -19,6 +19,10 @@ try{
     $limits=Get-BdbDiagnosticLimits
     Check ($limits.CampaignDefault -eq 256MB -and $limits.RootLimit -eq 1GB) 'D1 campaign and aggregate limits'
     Write-BdbCriticalEvent $journal (Get-BdbFailureCode 'HTTP task timeout') 'measured' 'Synthetic smoke failure' 'q0001' 'run-test' 'req-test'
+    $stdout='2000-01-01T00:00:00Z stdout BONSAI_DIAG_V1 {"schema_version":1,"code":"TENSOR_ALIAS_INVALID","severity":"ERROR","data":{"logical_layer":31}}'
+    Check ($null -eq (Get-BdbNativeFailure $stdout)) 'Do not interpret stdout as native diagnostics'
+    $native=Get-BdbNativeFailure ($stdout.Replace('stdout','stderr'))
+    Check ($native.code -eq 'TENSOR_ALIAS_INVALID' -and $native.data.logical_layer -eq 31) 'Read bounded structured native alias failure'
     $row=(Read-BdbRows (Join-Path $journal 'critical.jsonl'))
     Check ($row.code -eq 'HTTP_TIMEOUT' -and $row.request_id -eq 'req-test' -and $row.cause_status -eq 'unverified') 'D1 durable bounded failure journal and request correlation'
 }finally{Remove-Item -LiteralPath $journal -Recurse -Force}
