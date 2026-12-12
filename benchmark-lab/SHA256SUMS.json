@@ -205,7 +205,7 @@
   },
   {
     "path": "Campaign-Core.psm1",
-    "sha256": "bbece0a5e64a98b3f0aae210fed16b375c6ba1f7a0618cd0169a117c64a3bb85"
+    "sha256": "7f8fcdc7f8301b2aea63c19135771ca3db39c4633cef1e2fcb93b1f8f3121f78"
   },
   {
     "path": "Campaign-Engine.psm1",

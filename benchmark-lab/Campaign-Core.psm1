@@ -155,7 +155,7 @@ function New-BdbPlan($s){
     if($s.strategy -eq 'fixed'){foreach($name in $s.profiles){$specs.Add([pscustomobject]@{name=$name;type='fixed';data=$name})}}
     elseif($s.strategy -eq 'performance'){foreach($v in $s.variations){$specs.Add([pscustomobject]@{name=$v.name;type='performance';data=$v.overrides})}}
     else{
-        $ranges=@($s.ranges);if($s.strategy -eq 'layer_sweep' -or ($s.strategy -eq 'adaptive' -and !$ranges.Count)){if(!$ranges.Count){$ranges=@([pscustomobject]@{first=0;last=63})};$ranges=@($ranges|ForEach-Object{ $_.first..$_.last }|Sort-Object -Unique|ForEach-Object{[pscustomobject]@{first=$_;last=$_}})}
+        $ranges=@($s.ranges);if($s.strategy -in @('layer_sweep','adaptive')){if(!$ranges.Count){$ranges=@([pscustomobject]@{first=0;last=63})};$ranges=@($ranges|ForEach-Object{ $_.first..$_.last }|Sort-Object -Unique|ForEach-Object{[pscustomobject]@{first=$_;last=$_}})}
         $product=[long]$ranges.Count*$s.passes.Count*$s.strengths.Count*$s.modes.Count*$s.contrasts.Count
         if($product -gt 20000){throw 'Search grid exceeds 20,000 combinations; narrow range or settings'}
         foreach($r in $ranges){foreach($n in $s.passes){foreach($a in $s.strengths){foreach($mode in $s.modes){foreach($contrast in $s.contrasts){
