@@ -9,6 +9,16 @@ $err=Join-Path $logDir 'stderr.txt'
 $script=Join-Path $root 'Start-BenchmarkLab.ps1'
 $proc=$null;$client=$null
 function Check($condition,[string]$name){if(!$condition){throw "FAIL: $name"};Write-Host "PASS: $name"}
+function Read-TestLog([string]$Path){
+    if(!(Test-Path -LiteralPath $Path)){return ''}
+    $f=$null;$reader=$null
+    try {
+        $f=[IO.File]::Open($Path,[IO.FileMode]::Open,[IO.FileAccess]::Read,([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
+        $reader=[IO.StreamReader]::new($f,[Text.Encoding]::UTF8)
+        return $reader.ReadToEnd()
+    } catch [IO.IOException] {return ''}
+    finally {if($reader){$reader.Dispose()}elseif($f){$f.Dispose()}}
+}
 function Request([string]$Route,[AllowNull()][string]$Body=$null){
     if($null -eq $Body -or $Body -eq ''){return $client.GetAsync($Route).GetAwaiter().GetResult()}
     $content=[Net.Http.StringContent]::new($Body,[Text.Encoding]::UTF8,'application/json')
@@ -21,12 +31,12 @@ try {
     $deadline=[DateTime]::UtcNow.AddSeconds(35);$session=$null
     while([DateTime]::UtcNow -lt $deadline -and !$proc.HasExited){
         if(Test-Path -LiteralPath $out){
-            $ready=[regex]::Match(([IO.File]::ReadAllText($out)),'(?m)^Benchmark Lab \(loopback only\): http://127\.0\.0\.1:18082/#([a-f0-9]{64})\r?$')
+            $ready=[regex]::Match((Read-TestLog $out),'(?m)^Benchmark Lab \(loopback only\): http://127\.0\.0\.1:18082/#([a-f0-9]{64})\r?$')
             if($ready.Success){$session=$ready.Groups[1].Value;break}
         }
         Start-Sleep -Milliseconds 150
     }
-    if(!$session){throw ('Verified no-GPU preview did not start: '+([IO.File]::ReadAllText($err)))}
+    if(!$session){throw ('Verified no-GPU preview did not start: '+(Read-TestLog $err))}
     $h=[Net.Http.HttpClientHandler]::new();$h.UseProxy=$false;$h.AllowAutoRedirect=$false
     $client=[Net.Http.HttpClient]::new($h)
     $client.Timeout=[TimeSpan]::FromSeconds(10);$client.BaseAddress=[Uri]'http://127.0.0.1:18082/'
