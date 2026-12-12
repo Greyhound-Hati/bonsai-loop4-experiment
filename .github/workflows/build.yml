@@ -1,0 +1,61 @@
+name: Build Bonsai Loop4 (experimental)
+on:
+  workflow_dispatch:
+  # Connector has no workflow-dispatch operation; only this build branch triggers on push.
+  push:
+    branches:
+      - build/loop4-v0.1.0
+    paths:
+      - '.github/workflows/build.yml'
+      - 'scripts/**'
+      - 'windows/**'
+      - 'source-lock.json'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 330
+    steps:
+      - name: Checkout build kit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch exact upstream and check patch without modifying source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -m unittest discover -s scripts -p 'test_*.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'Patch tests failed' }
+          $pin = (Get-Content source-lock.json -Raw | ConvertFrom-Json).prism_commit
+          if (Test-Path .build-work) { throw 'Expected a fresh workspace' }
+          New-Item -ItemType Directory .build-work/prism-src | Out-Null
+          git -C .build-work/prism-src init
+          if ($LASTEXITCODE -ne 0) { throw 'git init failed' }
+          git -C .build-work/prism-src config core.autocrlf false
+          git -C .build-work/prism-src remote add origin https://github.com/PrismML-Eng/llama.cpp.git
+          if ($LASTEXITCODE -ne 0) { throw 'git remote failed' }
+          git -C .build-work/prism-src fetch --depth=1 origin $pin
+          if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
+          git -C .build-work/prism-src checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Checkout failed' }
+          python scripts/patch_loop4.py --repo .build-work/prism-src
+          if ($LASTEXITCODE -ne 0) { throw 'Dry run failed: do not bypass' }
+      - name: Install CUDA on disposable hosted runner only
+        uses: Jimver/cuda-toolkit@b8bf9c6c28f8a92fbb04dcfcaee872e60c57462d
+        with:
+          cuda: '13.3.0'
+          method: 'network'
+          sub-packages: '["nvcc","cudart","crt","nvvm","cublas","cublas_dev","visual_studio_integration","nvrtc","nvrtc_dev"]'
+          use-github-cache: 'false'
+          use-local-cache: 'false'
+      - name: Compile reference and patched runtime; package only after both succeed
+        shell: pwsh
+        run: ./scripts/build-ci.ps1
+      - name: Upload compiled test artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Bonsai-Loop4-v0.1.0-win-x64-cuda13.3-UNVALIDATED
+          path: .build-work/package/
+          if-no-files-found: error
+          retention-days: 7

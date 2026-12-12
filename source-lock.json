@@ -1,0 +1,10 @@
+{
+  "prism_commit": "cefef7c9d1415814ef2d00ca721ee1b8a6984d55",
+  "prism_release": "prism-b12368-cefef7c",
+  "cuda_toolkit": "13.3.0",
+  "cuda_architecture": "86",
+  "model_revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+  "model_file": "Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+  "model_sha256": "929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe",
+  "cuda_dll_zip_sha256": "1462a050eb4c684921ba51dcc4cc488a036674c3e73e9945ee705b854808d03e"
+}
