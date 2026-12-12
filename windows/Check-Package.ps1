@@ -22,7 +22,7 @@ foreach ($f in $Manifest) {
     Assert-NoReparse $p
     if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne $f.sha256) { throw "Hash mismatch: $($f.path)" }
 }
-foreach ($mode in @('baseline','loop4')) {
+foreach ($mode in @('baseline','lab')) {
     $dir = Join-Path $Root $mode
     Assert-NoReparse $dir
     foreach ($f in Get-ChildItem -LiteralPath $dir -Force) {
@@ -32,7 +32,7 @@ foreach ($mode in @('baseline','loop4')) {
         if (-not $Listed.ContainsKey("$mode/$name")) { throw "Missing $mode/$name" }
     }
 }
-$CudaZip = Join-Path $Root 'cudart-llama-bin-win-cuda-13.3-x64.zip'
+$CudaZip = Join-Path (Split-Path -Parent $Root) 'cudart-llama-bin-win-cuda-13.3-x64.zip'
 Assert-NoReparse $CudaZip
 if ((Get-FileHash -LiteralPath $CudaZip -Algorithm SHA256).Hash -ne '1462a050eb4c684921ba51dcc4cc488a036674c3e73e9945ee705b854808d03e') { throw 'CUDA ZIP does not match official release' }
 Write-Host 'Artifact hashes and official CUDA ZIP hash match. This does not certify runtime correctness.'

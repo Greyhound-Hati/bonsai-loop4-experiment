@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "suite": "smoke",
+  "cases": [
+    {
+      "id": "math-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Answer only with the integer: 7 times 8 minus 5."
+        }
+      ],
+      "expected": "51"
+    },
+    {
+      "id": "deduction-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A is larger than B and B is larger than C. Which is smallest? Answer only A, B or C."
+        }
+      ],
+      "expected": "C"
+    },
+    {
+      "id": "unicode",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Return exactly this string, no quotes: café"
+        }
+      ],
+      "expected": "café"
+    },
+    {
+      "id": "missing-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A table has 5 rows. No information is supplied about their values. What is the sum of the values? Answer exactly UNKNOWN if impossible to determine."
+        }
+      ],
+      "expected": "UNKNOWN"
+    }
+  ]
+}

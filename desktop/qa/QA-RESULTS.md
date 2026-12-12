@@ -1,0 +1,17 @@
+# Revision 2 verification report
+
+## Executed locally (offline review)
+- `node --check design/model.js` and `node --check design/app.js` — passed.
+- `node qa/test-model.cjs` — passed: deterministic sweep expansion 13 distinct configurations, 832 attempts, duration arithmetic, duplicate variation elimination, range validation, missing repeats, no selected tests, holdout separation, invalid profile/strength, paired case deltas and direction, missing quality, domain filter, expected Pareto set.
+- `python qa/test-browser.py` using Playwright and local Chromium with `--disable-gpu` — passed; no uncaught page errors. Test uses embedded standalone HTML loaded as content, no runtime or network. All eight pages, tab edits persist, profile independence, reference read-only, save revision and old snapshot export, add/remove loop, duplicate, test search and selection, wizard state, time-budget warning, receipt approval invalidation, simulated start/advance/pause/resume/stop, all six chart tabs, domain filter, invalid result, case detail, historical follow-up and incident reproduction, severity filter and acknowledgement/note, theme and new defaults. Six JSON exports downloaded and checked for expected content (profile, plan, run, comparison, incident, settings). Direct edit-then-click navigation exercised. Keyboard first Tab focus checked; not a full accessibility conformance audit. Desktop 1440×900 screenshots; checked document horizontal overflow at 1024×700 and 480×800. Native desktop target is not a phone app.
+- XML parser — 7 native XAML/project/SVG files parsed. XML well-formedness is NOT XAML semantic compile verification.
+- ICO verified with Pillow: 16,20,24,32,40,48,64,96,128,256 px entries.
+- Reviewed screenshots visually (overview, results and chart modes in package); numbers are synthetic.
+
+## Not executed / blockers
+- No Windows/WPF/.NET SDK compiler in review container; `Core.Checks` and native shell compile/test remain pending. The .NET code is statically reviewed only; no claim it is build-verified. No native UI Automation, DPI, screen reader, actual high-contrast verification or Windows shortcut creation here.
+- Exact BDB automation and diagnostics archives were not available; reconcile actual repo interfaces before native integration. No runtime, real scheduler, GPU or model launched, no live metrics, no performance claim. The HTML's mock scheduler is a deterministic UI fixture with manual advance; it is not the real implementation and does not simulate actual model quality or enforce safety deadlines. Preferences/drafts/annotations are in memory for demo; native persistence is required. Advanced strategy, raw JSON editing/import, storage/real commands are intentionally omitted from the demo, not hidden placeholders.
+- Some chart interactions in prototype are via table and selectors rather than directly clickable plotted points; native point selection, keyboard alternatives, failure categories, p50/p95, actual uncertainty/telemetry (where available) remain acceptance requirements. Prototype's fixed case corpus and axes are design fixtures. Native data must use the authoritative cohort and units.
+
+## Reproduce
+`python design/build-preview.py` (standard library), `node qa/test-model.cjs`, `python qa/test-browser.py` (Playwright installed, local Chromium in PATH or CHROMIUM_PATH; otherwise Playwright browser). This regenerates screenshots. Native build/check commands in `starter/README.md`. Run `qa/ACCEPTANCE.md` separately before declaring native app complete.

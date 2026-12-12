@@ -1,0 +1,36 @@
+name: Bonsai V2 source and host checks (no release build)
+on:
+  push:
+    branches: [development/v2]
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m unittest discover -s scripts -p 'test_*.py' -v
+          g++ -std=c++17 -Wall -Wextra -Werror scripts/test_plan.cpp -o /tmp/bonsai-plan
+          /tmp/bonsai-plan
+          python3 benchmark-lab/tests/test_bank.py
+          python3 benchmark-lab/tests/audit_bank.py
+          node --check benchmark-lab/web/app.js
+          node desktop/qa/test-model.cjs
+          (cd research-r2 && python3 -m unittest discover -s tests -v)
+          (cd diagnostics-package && python3 -m unittest discover -s tests -v)
+          (cd diagnostics-package && g++ -std=c++17 -Wall -Wextra -Werror tests/native_smoke.cpp -o /tmp/bonsai-diag && /tmp/bonsai-diag)
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - shell: powershell
+        run: |
+          ./scripts/test-windows.ps1
+          ./benchmark-lab/tests/test-host.ps1

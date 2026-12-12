@@ -1,0 +1,3 @@
+# Runtime ownership
+
+Only the pinned original non-MTP Ternary Bonsai 2.5 27B checkpoint is allowed. The campaign uses the same hash-verified stock and experimental executables with their own DLLs; there is no model selector. Source preview resolves repository profiles through `windows/Lab.psm1`, never through the previous duplicate fixture. Installed preview and campaign use the packaged, hash-verified copy of the same resolver. The default local build uses CUDA 13.3, x64, SM86 and the pinned Prism commit. Profiles are canonical in the runtime package. There is one scheduler and one campaign worker.

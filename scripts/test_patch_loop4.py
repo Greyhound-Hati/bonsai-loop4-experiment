@@ -9,7 +9,7 @@ import patch_loop4 as p
 # Minimal fixtures deliberately contain just the anchors inspected in the
 # pinned source. They do not purport to be complete upstream files.
 FIXTURE = {
- p.REL[0]: 'struct llama_hparams {\n    uint32_t n_layer_all;\n};\n',
+ p.REL[0]: '#define LLAMA_MAX_LAYERS  512\nstruct llama_hparams {\n    uint32_t n_layer_all;\n};\n',
  p.REL[1]: '''#include "models.h"
 void llama_model_qwen35::load_arch_hparams(llama_model_loader & ml) {
 }
@@ -20,10 +20,14 @@ void llama_model_qwen35::load_arch_tensors(llama_model_loader & ml) {
     }
 }
 void graph_fixture() {
+    const bool narrow_last = crop_before_nextn(inp_out_ids);
     for (int il = 0; il < n_layer; ++il) {
+        res->t_layer_inp[il] = inpL;
         if (il == n_layer - 1 && crop_before_nextn(inp_out_ids)) {
         }
         cur = build_layer_ffn(attn_post_norm, il);
+        // Input for next layer
+        inpL = cur;
     }
 }
 ''',
@@ -36,24 +40,29 @@ void graph_fixture() {
         }
     ml.done_getting_tensors();
 }
+''',
+ p.REL[3]: '''void ctx_fixture() {
+    cparams.n_seq_max = std::max(1u, params.n_seq_max);
+    // every sampler builds n_outputs_max_per_seq chains, see llm_graph_context::build_sampling
+}
 '''
 }
 
 class TransformTests(unittest.TestCase):
-    def test_exact_three_files_and_scaling(self):
+    def test_exact_four_files(self):
         new = p.transform(FIXTURE)
         self.assertEqual(set(new), set(p.REL))
-        self.assertEqual(new[p.REL[1]].count('cur = ggml_scale(ctx0, cur, hparams.bonsai_loop4_strength);'),2)
-        self.assertIn('i = 63; i >= 32; --i',new[p.REL[2]])
+        self.assertEqual(new[p.REL[1]].count('cur = ggml_scale(ctx0, cur, lab.strength);'),2)
+        self.assertIn('const auto physical = layers;',new[p.REL[2]])
         self.assertIn('n_physical_trunk',new[p.REL[1]])
         self.assertIn('n_scale_layers',new[p.REL[2]])
-        self.assertIn('hparams.n_layer_all = 68;',new[p.REL[1]])
+        self.assertIn('graph_budget',new[p.REL[3]])
         self.assertIn('if (il == n_layer - 1 && crop_before_nextn(inp_out_ids))',new[p.REL[1]])
-        self.assertNotIn('visit =',new[p.REL[1]])
+        self.assertIn('ggml_sub(ctx0, cur, base)',new[p.REL[1]])
     def test_missing_and_duplicate_anchor(self):
         for bad in ('', '    uint32_t n_layer_all;\n    uint32_t n_layer_all;'):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
-                p.transform({**FIXTURE,p.REL[0]:bad})
+                p.transform({**FIXTURE,p.REL[0]:'#define LLAMA_MAX_LAYERS  512\n'+bad})
     def test_reapply_rejected(self):
         with self.assertRaises(ValueError): p.transform(p.transform(FIXTURE))
     def test_schedule(self):

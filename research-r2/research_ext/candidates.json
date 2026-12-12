@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "note": "Overlays of cloned immutable reference. Apply separately, not Cartesian product. Conditions are required; never change baseline defaults.",
+  "candidates": [
+    {
+      "id": "R2-K00",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "q4_0",
+          "cache_v": "q4_0",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1,
+        "memory": {
+          "rotation": "upstream"
+        }
+      },
+      "requires": [
+        "rotation_control"
+      ],
+      "control": "matched q4 reference"
+    },
+    {
+      "id": "R2-K01",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "q4_0",
+          "cache_v": "q4_0",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1,
+        "memory": {
+          "rotation": "upstream",
+          "bias_id": "bonsai-r2-rotated"
+        }
+      },
+      "requires": [
+        "rotation_control",
+        "kv_mean_center",
+        "calibration_accepted"
+      ],
+      "compare": "R2-K00"
+    },
+    {
+      "id": "R2-K02",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "q4_0",
+          "cache_v": "q4_0",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1,
+        "memory": {
+          "rotation": "disabled"
+        }
+      },
+      "requires": [
+        "rotation_control"
+      ],
+      "compare": "R2-K00"
+    },
+    {
+      "id": "R2-K03",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "q4_0",
+          "cache_v": "q4_0",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1,
+        "memory": {
+          "rotation": "disabled",
+          "bias_id": "bonsai-r2-unrotated"
+        }
+      },
+      "requires": [
+        "rotation_control",
+        "kv_mean_center",
+        "calibration_accepted"
+      ],
+      "compare": "R2-K02"
+    },
+    {
+      "id": "R2-K04",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "q8_0",
+          "cache_v": "q4_0",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1
+      },
+      "requires": [
+        "kv:q8_0:q4_0:cuda"
+      ]
+    },
+    {
+      "id": "R2-K05",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "q4_0",
+          "cache_v": "q8_0",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1
+      },
+      "requires": [
+        "kv:q4_0:q8_0:cuda"
+      ]
+    },
+    {
+      "id": "R2-K06",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "q5_0",
+          "cache_v": "q5_0",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1
+      },
+      "requires": [
+        "kv:q5_0:q5_0:cuda"
+      ]
+    },
+    {
+      "id": "R2-K07",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "q8_0",
+          "cache_v": "q5_0",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1
+      },
+      "requires": [
+        "kv:q8_0:q5_0:cuda"
+      ]
+    },
+    {
+      "id": "R2-K08",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "q4_0",
+          "cache_v": "pq2_0m",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1
+      },
+      "requires": [
+        "kv:q4_0:pq2_0m:cuda"
+      ],
+      "compare": "R2-K00"
+    },
+    {
+      "id": "R2-K09",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "pq2_0m",
+          "cache_v": "pq2_0m",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1
+      },
+      "requires": [
+        "kv:pq2_0m:pq2_0m:cuda"
+      ],
+      "compare": "R2-K00"
+    },
+    {
+      "id": "R2-K10",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "q4_0",
+          "cache_v": "q4_0",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1,
+        "memory": {
+          "prefill_f16_max_cells": 4096
+        }
+      },
+      "requires": [
+        "prefill_f16"
+      ],
+      "compare": "matched q4 reference, same context"
+    },
+    {
+      "id": "R2-K11",
+      "group": "memory",
+      "profile_delta": {
+        "runtime": {
+          "cache_k": "pq2_0m",
+          "cache_v": "pq2_0m",
+          "flash_attention": "on"
+        }
+      },
+      "research_r2": {
+        "schema_version": 1,
+        "memory": {
+          "prefill_f16_max_cells": 4096
+        }
+      },
+      "requires": [
+        "prefill_f16",
+        "kv:pq2_0m:pq2_0m:cuda"
+      ],
+      "compare": "R2-K09"
+    },
+    {
+      "id": "R2-S00",
+      "group": "sampling",
+      "research_r2": {
+        "schema_version": 1,
+        "sampling": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "dry_multiplier": 0.0,
+          "dynatemp_range": 0.0,
+          "frequency_penalty": 0.0
+        }
+      },
+      "control": "vendor reference sampler; retain separate greedy diagnostic"
+    },
+    {
+      "id": "R2-S01",
+      "group": "sampling",
+      "sampling_delta": {
+        "temperature": 0.6
+      },
+      "compare": "R2-S00"
+    },
+    {
+      "id": "R2-S02",
+      "group": "sampling",
+      "sampling_delta": {
+        "temperature": 0.8
+      },
+      "compare": "R2-S00"
+    },
+    {
+      "id": "R2-S03",
+      "group": "sampling",
+      "sampling_delta": {
+        "min_p": 0.02
+      },
+      "compare": "R2-S00"
+    },
+    {
+      "id": "R2-S04",
+      "group": "sampling",
+      "sampling_delta": {
+        "min_p": 0.05
+      },
+      "compare": "R2-S00"
+    },
+    {
+      "id": "R2-S05",
+      "group": "sampling",
+      "sampling_delta": {
+        "presence_penalty": 0.5
+      },
+      "compare": "R2-S00"
+    },
+    {
+      "id": "R2-S06",
+      "group": "sampling",
+      "sampling_delta": {
+        "presence_penalty": 1.0
+      },
+      "compare": "R2-S00"
+    },
+    {
+      "id": "R2-S07",
+      "group": "sampling",
+      "sampling_delta": {
+        "dry_multiplier": 0.15,
+        "dry_base": 1.75,
+        "dry_allowed_length": 4,
+        "dry_penalty_last_n": 256
+      },
+      "compare": "R2-S00"
+    },
+    {
+      "id": "R2-S08",
+      "group": "sampling",
+      "sampling_delta": {
+        "dry_multiplier": 0.3,
+        "dry_base": 1.75,
+        "dry_allowed_length": 4,
+        "dry_penalty_last_n": 512
+      },
+      "compare": "R2-S00"
+    },
+    {
+      "id": "R2-S09",
+      "group": "sampling",
+      "sampling_delta": {
+        "temperature": 0.8,
+        "dynatemp_range": 0.3,
+        "dynatemp_exponent": 1.0
+      },
+      "compare": "R2-S02"
+    },
+    {
+      "id": "R2-H01",
+      "group": "host",
+      "research_r2": {
+        "schema_version": 1,
+        "threads": {
+          "decode": 4,
+          "prefill": 4
+        }
+      },
+      "requires": [
+        "threads"
+      ]
+    },
+    {
+      "id": "R2-H02",
+      "group": "host",
+      "research_r2": {
+        "schema_version": 1,
+        "threads": {
+          "decode": 8,
+          "prefill": 8
+        }
+      },
+      "requires": [
+        "threads"
+      ]
+    },
+    {
+      "id": "R2-H03",
+      "group": "host",
+      "research_r2": {
+        "schema_version": 1,
+        "threads": {
+          "decode": 4,
+          "prefill": 8
+        }
+      },
+      "requires": [
+        "threads"
+      ]
+    },
+    {
+      "id": "R2-O01",
+      "group": "structured",
+      "research_r2": {
+        "schema_version": 1,
+        "output": "schema"
+      },
+      "requires": [
+        "schema_api",
+        "schema_fixture"
+      ]
+    },
+    {
+      "id": "R2-O02",
+      "group": "structured",
+      "research_r2": {
+        "schema_version": 1,
+        "repair": "format_once"
+      },
+      "requires": [
+        "format_validator",
+        "schema_fixture"
+      ]
+    },
+    {
+      "id": "R2-T01",
+      "group": "task_policy",
+      "research_r2": {
+        "schema_version": 1,
+        "task_policy": {
+          "evidence_order": "relevant_first"
+        }
+      },
+      "requires": [
+        "public_fixture_block_order"
+      ]
+    },
+    {
+      "id": "R2-T02",
+      "group": "task_policy",
+      "research_r2": {
+        "schema_version": 1,
+        "task_policy": {
+          "evidence_order": "relevant_last"
+        }
+      },
+      "requires": [
+        "public_fixture_block_order"
+      ]
+    },
+    {
+      "id": "R2-T03",
+      "group": "task_policy",
+      "research_r2": {
+        "schema_version": 1,
+        "sampling": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "dry_multiplier": 0.0,
+          "dynatemp_range": 0.0
+        },
+        "task_policy": {
+          "consensus": {
+            "minimum": 2,
+            "maximum": 3
+          }
+        }
+      },
+      "requires": [
+        "public_answer_extractor",
+        "serial_attempt_budget"
+      ],
+      "compare": "R2-S00, equal total budget + equal wall time comparison"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PIN = 'cefef7c9d1415814ef2d00ca721ee1b8a6984d55'
 ORIGIN = 'https://github.com/PrismML-Eng/llama.cpp.git'
-REL = ('src/llama-hparams.h', 'src/models/qwen35.cpp', 'src/llama-model.cpp')
+REL = ('src/llama-hparams.h', 'src/models/qwen35.cpp', 'src/llama-model.cpp', 'src/llama-context.cpp')
 FIELDS = ('n_head_arr', 'n_head_kv_arr', 'n_ff_arr', 'n_ff_exp_arr',
           'n_expert_used_arr', 'is_recr_impl', 'is_swa_impl', 'rope_pattern')
 
@@ -28,96 +28,134 @@ def replace_once(text, old, new, desc):
 def transform(original):
     if set(original) != set(REL):
         raise ValueError('Unexpected source file set')
-    h, q, m = (original[p] for p in REL)
-    if any('bonsai_loop4' in s for s in original.values()):
+    h, q, m, c = (original[p] for p in REL)
+    if any('bonsai_lab' in s or 'bonsai_loop4' in s for s in original.values()):
         raise ValueError('Already patched')
+    plan_code = (ROOT / 'scripts/loop_plan.inc').read_text(encoding='utf-8')
+    h = replace_once(h, '#define LLAMA_MAX_LAYERS  512\n', '#define LLAMA_MAX_LAYERS  512\n\n'+plan_code+'\n', 'plan parser')
     h = replace_once(h, '    uint32_t n_layer_all;', '''    uint32_t n_layer_all;
-    // Fixed experimental Loop4; disabled by default.
-    bool bonsai_loop4 = false;
-    float bonsai_loop4_strength = 0.125f;
-    void bonsai_loop4_copy_metadata(int dst, int src) {
-'''+''.join(f'        {f}[dst] = {f}[src];\n' for f in FIELDS)+'''    }''', 'hparams')
+    bonsai_lab::plan bonsai_plan{};
+    void bonsai_copy_metadata(int dst, const llama_hparams & original, int src) {
+'''+''.join(f'        {f}[dst] = original.{f}[src];\n' for f in FIELDS)+'''    }''', 'hparams')
     q = replace_once(q, '#include "models.h"', '#include "models.h"\n#include <cstdlib>\n#include <cstring>\n#include <stdexcept>', 'headers')
     q = replace_once(q, '\n}\n\nvoid llama_model_qwen35::load_arch_tensors', '''
-    if (const char * value = std::getenv("BONSAI_LOOP4")) {
-        if (std::strcmp(value, "0.125") != 0 && std::strcmp(value, "0") != 0) {
-            throw std::runtime_error("BONSAI_LOOP4 must be 0.125 or 0; unset to disable");
-        }
+    const char * wire = std::getenv("BONSAI_LOOP_PLAN");
+    const char * legacy = std::getenv("BONSAI_LOOP4");
+    if (wire && legacy) throw std::runtime_error("Conflicting Bonsai loop settings");
+    std::string config = wire ? wire : "";
+    if (legacy) {
+        if (std::strcmp(legacy, "0.125") != 0 && std::strcmp(legacy, "0") != 0)
+            throw std::runtime_error("BONSAI_LOOP4 must be 0.125 or 0");
+        config = std::string("28:31:R:1,") + legacy + ":0";
+    }
+    if (!config.empty()) {
         if (hparams.n_layer_all != 64 || hparams.n_layer_nextn != 0 ||
             hparams.n_layer_decision != 0 || hparams.n_expert != 0 ||
             ml.ftype != LLAMA_FTYPE_MOSTLY_PTQ1_0 ||
-            hparams.n_layer_kv_from_start >= 0 || LLAMA_MAX_LAYERS < 68) {
-            throw std::runtime_error("Loop4 requires dense 64-layer PTQ1_0 without MTP or restricted KV layers");
+            hparams.n_layer_kv_from_start >= 0 || hparams.router_layer >= 0) {
+            throw std::runtime_error("Loop Lab requires original dense 64-layer PTQ1_0 without MTP");
         }
         for (int i = 0; i < 64; ++i) {
-            if (hparams.is_recr(i) != (i % 4 != 3) || hparams.is_swa(i)) {
-                throw std::runtime_error("Loop4 requires the expected 3:1 DeltaNet/full-attention pattern");
-            }
+            if (hparams.is_recr(i) != (i % 4 != 3) || hparams.is_swa(i))
+                throw std::runtime_error("Loop Lab unexpected DeltaNet/full-attention pattern");
         }
-        hparams.bonsai_loop4 = true;
-        hparams.bonsai_loop4_strength = std::strcmp(value, "0") == 0 ? 0.0f : 0.125f;
-        // Temporary metadata for allocation; original indices must remain intact
-        // until all physical weights and optional scale tensors are registered.
-        for (int i = 0; i < 4; ++i) {
-            hparams.bonsai_loop4_copy_metadata(64 + i, 28 + i);
-        }
-        hparams.n_layer_all = 68;
+        hparams.bonsai_plan = bonsai_lab::parse(config);
+        const auto original = hparams;
+        // Physical slots stay intact until weight registration has completed.
+        for (uint32_t i = 64; i < original.bonsai_plan.count; ++i)
+            hparams.bonsai_copy_metadata(i, original, original.bonsai_plan.visits[i].physical);
+        hparams.n_layer_all = original.bonsai_plan.count;
     }
 }
 
 void llama_model_qwen35::load_arch_tensors''', 'architecture metadata')
-    q = replace_once(q, '    for (int i = 0; i < n_layer; ++i) {\n        load_block_trunk(i, trunk_flags);', '''    const int n_physical_trunk = hparams.bonsai_loop4 ? 64 : n_layer;
+    q = replace_once(q, '    for (int i = 0; i < n_layer; ++i) {\n        load_block_trunk(i, trunk_flags);', '''    const int n_physical_trunk = hparams.bonsai_plan.count ? 64 : n_layer;
     for (int i = 0; i < n_physical_trunk; ++i) {
         load_block_trunk(i, trunk_flags);''', 'physical tensors')
-    q = replace_once(q, '        if (il == n_layer - 1 && crop_before_nextn(inp_out_ids)) {', '''        if (hparams.bonsai_loop4 && il >= 32 && il < 36) {
-            cur = ggml_scale(ctx0, cur, hparams.bonsai_loop4_strength);
+    q = replace_once(q, '    const bool narrow_last = crop_before_nextn(inp_out_ids);', '''    const bool narrow_last = crop_before_nextn(inp_out_ids);
+    if (hparams.bonsai_plan.count && (cparams.n_capture_layers || cparams.embeddings_nextn))
+        throw std::runtime_error("Loop Lab: auxiliary hidden-state capture not supported");
+    ggml_tensor * lab_block_input = nullptr;
+    ggml_tensor * lab_first_output = nullptr;''', 'block graph state')
+    q = replace_once(q, '        res->t_layer_inp[il] = inpL;', '''        const auto & lab = hparams.bonsai_plan.visits[il];
+        const bool lab_active = hparams.bonsai_plan.count != 0;
+        if (lab_active && lab.first) {
+            if (lab.euler) lab_block_input = inpL;
+            if (lab.pass == 0) lab_first_output = nullptr;
         }
+        res->t_layer_inp[il] = inpL;''', 'block input')
+    q = replace_once(q, '        if (il == n_layer - 1 && crop_before_nextn(inp_out_ids)) {', '''        if (lab_active && !lab.euler && lab.pass > 0 && lab.strength != 1.0f)
+            cur = ggml_scale(ctx0, cur, lab.strength);
         if (il == n_layer - 1 && crop_before_nextn(inp_out_ids)) {''', 'attention residual')
     q = replace_once(q, '        cur = build_layer_ffn(attn_post_norm, il);', '''        cur = build_layer_ffn(attn_post_norm, il);
-        if (hparams.bonsai_loop4 && il >= 32 && il < 36) {
-            cur = ggml_scale(ctx0, cur, hparams.bonsai_loop4_strength);
-        }''', 'FFN residual')
+        if (lab_active && !lab.euler && lab.pass > 0 && lab.strength != 1.0f)
+            cur = ggml_scale(ctx0, cur, lab.strength);''', 'FFN residual')
+    q = replace_once(q, '        // Input for next layer\n        inpL = cur;', '''        // Blend the whole block, not the two individual residual branches.
+        if (lab_active && lab.last) {
+            const bool cropped = il == n_layer - 1 && narrow_last;
+            if (lab.euler && lab.strength != 1.0f) {
+                auto * base = lab_block_input;
+                if (cropped) base = ggml_get_rows(ctx0, base, inp_out_ids);
+                cur = ggml_add(ctx0, base, ggml_scale(ctx0, ggml_sub(ctx0, cur, base), lab.strength));
+            }
+            // Optional hidden contrast; retain first pass only when requested.
+            if (lab.contrast != 0.0f) {
+                if (lab.pass == 0) lab_first_output = cur;
+                if (lab.final_pass) {
+                    auto * base = lab_first_output;
+                    if (cropped) base = ggml_get_rows(ctx0, base, inp_out_ids);
+                    cur = ggml_add(ctx0, cur, ggml_scale(ctx0, ggml_sub(ctx0, cur, base), lab.contrast));
+                }
+            }
+        }
+        // Input for next layer
+        inpL = cur;''', 'block blend and contrast')
     m = replace_once(m, '    const int n_gpu_layers = this->n_gpu_layers();', '''    const int n_gpu_layers = this->n_gpu_layers();
-    if (hparams.bonsai_loop4 && (n_devices() != 1 || n_gpu_layers < 69)) {
-        throw std::runtime_error("Loop4 requires a single device and full layer offload (-ngl 999)");
-    }''', 'device restrictions')
-    m = replace_once(m, '        for (int i = 0; i < n_layer_all; ++i) {\n            auto & layer = layers[i];\n\n            // attention weight scales (per-tensor, shape {1})', '''        const int n_scale_layers = hparams.bonsai_loop4 ? 64 : n_layer_all;
+    if (hparams.bonsai_plan.count && (n_devices() != 1 || n_gpu_layers < n_layer_all + 1))
+        throw std::runtime_error("Loop Lab requires single device and full offload (-ngl 999)");''', 'device restrictions')
+    m = replace_once(m, '        for (int i = 0; i < n_layer_all; ++i) {\n            auto & layer = layers[i];\n\n            // attention weight scales (per-tensor, shape {1})', '''        const int n_scale_layers = hparams.bonsai_plan.count ? 64 : n_layer_all;
         for (int i = 0; i < n_scale_layers; ++i) {
             auto & layer = layers[i];
 
             // attention weight scales (per-tensor, shape {1})''', 'physical scales')
     m = replace_once(m, '    ml.done_getting_tensors();', '''    ml.done_getting_tensors();
-    // Reorder only non-owning tensor descriptors, not tensor allocations.
-    // Logical indices now match a physically expanded Loop4 GGUF, including
-    // independent memory for each of the 68 visits and ordinary final-row handling.
-    if (hparams.bonsai_loop4) {
-        if (layers.size() != 68 || pimpl->dev_layer.size() != 68) {
-            throw std::runtime_error("Loop4 unexpected logical layer allocation");
-        }
-        const auto copy_slot = [&](int dst, int src) {
-            layers[dst] = layers[src];
-            pimpl->dev_layer[dst] = pimpl->dev_layer[src];
-            hparams.bonsai_loop4_copy_metadata(dst, src);
-        };
-        for (int i = 63; i >= 32; --i) {
-            copy_slot(i + 4, i);
-        }
-        for (int i = 0; i < 4; ++i) {
-            const int src = 28 + i, dst = 32 + i;
-            copy_slot(dst, src);
-            const auto & a = layers[src];
+    if (hparams.bonsai_plan.count) {
+        if (layers.size() != hparams.bonsai_plan.count || pimpl->dev_layer.size() != layers.size())
+            throw std::runtime_error("Loop Lab unexpected layer allocation");
+        const auto original = hparams;
+        const auto physical = layers;
+        const auto physical_devices = pimpl->dev_layer;
+        uint32_t recurrent = 0;
+        for (uint32_t dst = 0; dst < original.bonsai_plan.count; ++dst) {
+            const auto & v = original.bonsai_plan.visits[dst];
+            const auto src = v.physical;
+            layers[dst] = physical[src];
+            pimpl->dev_layer[dst] = physical_devices[src];
+            hparams.bonsai_copy_metadata(dst, original, src);
+            const auto & a = physical[src];
             const auto & b = layers[dst];
-            const auto * out_a = hparams.is_recr(src) ? a.ssm_out : a.wo;
-            const auto * out_b = hparams.is_recr(dst) ? b.ssm_out : b.wo;
-            if (!a.ffn_down || !a.attn_norm || !out_a ||
-                b.ffn_down != a.ffn_down || b.attn_norm != a.attn_norm || out_a != out_b) {
-                throw std::runtime_error("Loop4 tensor alias validation failed");
-            }
+            const auto * out = hparams.is_recr(dst) ? b.ssm_out : b.wo;
+            if (!b.ffn_down || !b.attn_norm || !out || b.ffn_down != a.ffn_down ||
+                b.attn_norm != a.attn_norm || b.ffn_up != a.ffn_up || b.ffn_gate != a.ffn_gate ||
+                b.attn_post_norm != a.attn_post_norm || b.wqkv != a.wqkv || b.wq != a.wq ||
+                b.wk != a.wk || b.wv != a.wv || b.wo != a.wo || b.ssm_out != a.ssm_out)
+                throw std::runtime_error("Loop Lab tensor alias validation failed");
+            recurrent += hparams.is_recr(dst) ? 1 : 0;
+            LLAMA_LOG_INFO("Bonsai visit %u physical %u pass %u mode %s strength %.8g contrast %.8g\\n",
+                dst, src, v.pass + 1, v.euler ? "Euler" : "residual", double(v.strength), double(v.contrast));
         }
-        LLAMA_LOG_INFO("%s: Bonsai Loop4: 64 physical layers, 68 logical layers, strength %.3f\\n",
-                       __func__, (double) hparams.bonsai_loop4_strength);
+        LLAMA_LOG_INFO("Bonsai Lab: 64 physical layers, %u logical, %u recurrent, %u attention\\n",
+            hparams.bonsai_plan.count, recurrent, hparams.bonsai_plan.count - recurrent);
     }''', 'logical order')
-    return dict(zip(REL, (h,q,m)))
+    c = replace_once(c, '    // every sampler builds n_outputs_max_per_seq chains, see llm_graph_context::build_sampling', '''    if (model.hparams.bonsai_plan.count) {
+        res = bonsai_lab::graph_budget(res, model.hparams.bonsai_plan.count);
+    }
+    // every sampler builds n_outputs_max_per_seq chains, see llm_graph_context::build_sampling''', 'graph reservation')
+    c = replace_once(c, '    cparams.n_seq_max = std::max(1u, params.n_seq_max);', '''    if (hparams.bonsai_plan.count && (params.n_seq_max > 1 || params.n_rs_seq > 0 ||
+            params.ctx_type != LLAMA_CONTEXT_TYPE_DEFAULT))
+        throw std::runtime_error("Loop Lab supports one ordinary non-speculative sequence only");
+    cparams.n_seq_max = std::max(1u, params.n_seq_max);''', 'context restrictions')
+    return dict(zip(REL, (h,q,m,c)))
 
 def checked_path(p, allow_missing=False):
     # Reject symlinks, Windows reparse points (including junctions), hardlinks.

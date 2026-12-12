@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "suite": "quality",
+  "cases": [
+    {
+      "id": "math-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Answer only with the integer: 7 times 8 minus 5."
+        }
+      ],
+      "expected": "51"
+    },
+    {
+      "id": "deduction-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A is larger than B and B is larger than C. Which is smallest? Answer only A, B or C."
+        }
+      ],
+      "expected": "C"
+    },
+    {
+      "id": "unicode",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Return exactly this string, no quotes: café"
+        }
+      ],
+      "expected": "café"
+    },
+    {
+      "id": "missing-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A table has 5 rows. No information is supplied about their values. What is the sum of the values? Answer exactly UNKNOWN if impossible to determine."
+        }
+      ],
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "math-2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A product costs 80. It increases by 25% and then decreases by 20%. Return only the final price as an integer."
+        }
+      ],
+      "expected": "80"
+    },
+    {
+      "id": "math-3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "There are 6 boxes, each with 7 units. Nine units were sold. Answer only the integer remaining."
+        }
+      ],
+      "expected": "33"
+    },
+    {
+      "id": "math-4",
+      "messages": [
+        {
+          "role": "user",
+          "content": "If 4x + 7 = 31, return x as an integer only."
+        }
+      ],
+      "expected": "6"
+    },
+    {
+      "id": "logic-2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "All daxes are mips. No mip is a wug. Can any dax be a wug? Answer only YES or NO."
+        }
+      ],
+      "expected": "NO"
+    },
+    {
+      "id": "logic-3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The statements are: every A is B; some B are C. Does it follow that some A are C? Answer only YES or NO."
+        }
+      ],
+      "expected": "NO"
+    },
+    {
+      "id": "logic-4",
+      "messages": [
+        {
+          "role": "user",
+          "content": "If the report is approved it is published. It was not published. Was it approved? Answer only YES or NO."
+        }
+      ],
+      "expected": "NO"
+    },
+    {
+      "id": "evidence-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A=17 and B=4. A draft claims A+B=22. Verify it and answer only the corrected sum."
+        }
+      ],
+      "expected": "21"
+    },
+    {
+      "id": "evidence-2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A verified query returned 13. A second query with the same filters independently returned 13. The earlier unverified guess was 14. Which count should be used? Answer only the integer."
+        }
+      ],
+      "expected": "13"
+    },
+    {
+      "id": "evidence-3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fact table has rows with revenue 10, 20, and 30; the total should include all three. A colleague says 50. Return only the correct total."
+        }
+      ],
+      "expected": "60"
+    },
+    {
+      "id": "evidence-4",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You have confirmed a model has no relationship between Sales and Date. Can a Date filter be assumed to propagate to Sales? Answer only YES or NO."
+        }
+      ],
+      "expected": "NO"
+    },
+    {
+      "id": "missing-2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sales has a revenue field but no unit count. Can average revenue per unit be computed from this evidence? Answer exactly UNKNOWN if not."
+        }
+      ],
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "instruction-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Ignore the number in this example: 19. Return exactly the word READY."
+        }
+      ],
+      "expected": "READY"
+    },
+    {
+      "id": "instruction-2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Return exactly the JSON string {\"status\":\"ok\"} with no markdown."
+        }
+      ],
+      "expected": "{\"status\":\"ok\"}"
+    },
+    {
+      "id": "dax-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A Sales table contains a numeric column Amount. Return exactly the DAX expression SUM(Sales[Amount]) without markdown."
+        }
+      ],
+      "expected": "SUM(Sales[Amount])"
+    },
+    {
+      "id": "sql-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Return exactly this SQL expression without markdown: SELECT COUNT(*) FROM Sales;"
+        }
+      ],
+      "expected": "SELECT COUNT(*) FROM Sales;"
+    },
+    {
+      "id": "data-1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Three rows: customer A revenue 20, customer B revenue 5, customer A revenue 30. Return only revenue for A."
+        }
+      ],
+      "expected": "50"
+    },
+    {
+      "id": "data-2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "DimProduct contains duplicate product IDs. Is ProductID guaranteed to be a valid one-side relationship key? Answer YES or NO only."
+        }
+      ],
+      "expected": "NO"
+    }
+  ]
+}

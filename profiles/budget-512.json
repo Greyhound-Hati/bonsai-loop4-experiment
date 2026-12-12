@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "binary": "lab",
+  "loops": [],
+  "runtime": {
+    "context": 8192,
+    "batch": 64,
+    "ubatch": 64,
+    "slots": 1,
+    "flash_attention": "auto",
+    "cache_k": "f16",
+    "cache_v": "f16",
+    "ram_cache_mib": 0,
+    "checkpoints": 0,
+    "checkpoint_min_step": 0,
+    "checkpoint_every_tokens": 0
+  },
+  "cuda": {
+    "prefill_opt": "auto",
+    "graph_opt": "auto",
+    "batch_invariant": false,
+    "gdn_l8p": "auto",
+    "ptq1_j128": "auto",
+    "fwht_mmq": "auto",
+    "fwht_mmq_glu": "auto",
+    "gdn_fusion": "auto",
+    "gdn_gather_fusion": "auto",
+    "fwht_fusion": "auto",
+    "norm_fwht_fusion": "auto"
+  },
+  "speculation": {
+    "type": "none",
+    "match": 24,
+    "min_draft": 8,
+    "max_draft": 16
+  },
+  "reasoning": {
+    "budget": 512,
+    "prompt_profile": "original"
+  },
+  "generation": {
+    "max_tokens": 4096,
+    "temperature": 0,
+    "seed": 42
+  },
+  "logging": {
+    "mode": "standard",
+    "gpu_sample_seconds": 2,
+    "transcripts": "benchmark",
+    "campaign_budget_mib": 1024,
+    "diagnostic_budget_mib": 8
+  }
+}

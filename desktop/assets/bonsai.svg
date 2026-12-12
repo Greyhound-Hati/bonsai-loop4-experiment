@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#253d39"/><stop offset="1" stop-color="#101c22"/></linearGradient><linearGradient id="leaf" x2="0.8" y2="1"><stop stop-color="#b5f1b1"/><stop offset="1" stop-color="#58c8a4"/></linearGradient></defs>
+<rect x="12" y="12" width="232" height="232" rx="54" fill="url(#bg)" stroke="#54796c" stroke-width="3"/>
+<path d="M174 63a76 76 0 1 1-112 14" fill="none" stroke="#5d9b8b" stroke-width="9" stroke-linecap="round"/>
+<path d="m63 53-4 30 29-8" fill="none" stroke="#5d9b8b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126 180c-4-36 8-47 8-63 0-13-7-21-19-29m17 46c13-14 28-17 42-19m-44 35c-11-9-24-12-40-12" fill="none" stroke="#e6d4ac" stroke-width="10" stroke-linecap="round"/>
+<path d="M61 94c0-15 17-28 37-28 12 0 23 5 30 12 8-12 22-18 37-16 20 2 32 15 32 29 0 13-9 20-23 20H80c-12 0-19-7-19-17Z" fill="url(#leaf)"/>
+<path d="M143 124c0-10 12-19 27-19 15 0 28 8 28 19 0 8-7 12-16 12h-23c-10 0-16-4-16-12ZM62 145c0-10 13-19 29-19 16 0 28 9 28 19 0 8-8 12-18 12H80c-10 0-18-4-18-12Z" fill="url(#leaf)"/>
+<path d="M93 177h70l-9 22h-52Z" fill="#d3a875" stroke="#e6d4ac" stroke-width="3" stroke-linejoin="round"/>
+</svg>

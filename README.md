@@ -124,3 +124,13 @@ Stop only the experimental server (Ctrl+C in its window), close its browser tab 
 Bonsai Loop4 is an independent experimental project, not an official PrismML release. This project adds a shared-weight layer-looping patch and build/validation kit to a pinned PrismML fork of llama.cpp and ggml. It credits AtomicChat's Bonsai Loop4 experiment as the experimental reference.
 
 See [upstream credits and third-party notices](THIRD-PARTY-NOTICES.md), the [original pinned upstream license](UPSTREAM-LICENSE.txt), and the [license for this kit's own contribution](LICENSE). A successful hosted build does not authorize publication. The hosted workflow uploads only compile evidence while binary distribution is on hold.
+
+## V2 development branch only
+
+This branch is the separate, Bonsai-only Loop Lab development candidate. Its
+paired runtime, scheduler, diagnostic integration and UI validation status are
+described in [V2 source integration provenance](docs/v2/PACKAGE-PROVENANCE.md).
+For a no-GPU preview on Windows, run
+`./benchmark-lab/Start-BenchmarkLab.ps1 -PreviewOnly`. This is not a ready
+binary, proof of GPU inference, authorization for unattended campaigns, or a
+candidate for merging into main.

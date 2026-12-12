@@ -1,0 +1,28 @@
+SYNTHETIC EXAMPLE — no Bonsai or GPU model was run.
+
+NUM_NON_FINITE — feature
+Run RUN-DEMO / CFG-017 / REASONING-003 / attempt 1 (benchmark)
+First observed: 2026-12-12T05:09:36.706+00:00 | +735 ms | mock
+Stage: decode | Feature: hidden_state_contrast | Operation: finite_check
+Location: logical layer 35, physical layer 31, pass 2, token 142
+Native code: synthetic_nonfinite | Backend: mock_cuda | Source: synthetic_worker:4
+Message: Synthetic non-finite activation after contrast operation
+Expected: {"non_finite_count": 0}
+Observed: {"non_finite_count": 128, "tensor_shape": [512, 4]}
+First error data: {"backend": "mock_cuda", "expected": {"non_finite_count": 0}, "feature": "hidden_state_contrast", "logical_layer": 35, "loop_pass": 2, "message": "Synthetic non-finite activation after contrast operation", "native_code": "synthetic_nonfinite", "observed": {"non_finite_count": 128, "tensor_shape": [512, 4]}, "operation": "finite_check", "physical_layer": 31, "request_id": "REQ-DEMO", "source": "synthetic_worker:4", "stage": "decode", "token_index": 142}
+Exit: {"meaning": "signal 15", "raw": -15}
+Last meaningful progress: {"stage": "decode", "tokens": 142}
+Last hardware sample: not observed
+Configuration hash: 352e8b56fd1ba4c7fa4dae55c564d10e0f326fd23410744d707263f295875d16
+Effective configuration hash: 352e8b56fd1ba4c7fa4dae55c564d10e0f326fd23410744d707263f295875d16
+Build/model provenance: {"build": "synthetic-only", "fixture": "example fault injection", "model": "not loaded"}
+Failure signature: e033e98e231e543ef5ec
+Root cause: unconfirmed (first symptom is not necessarily the cause)
+Recommended next action: Find first affected layer/pass/token and compare pre/post finite counts.
+Retry blockers: []
+Evidence complete (mandatory): True
+Optional trace omitted: 0 events
+Raw stream capture: {"stderr": {"head_file": "stderr.log", "omitted_bytes": 0, "received_bytes": 1044, "retained_bytes": 1044, "tail_file": null}, "stdout": {"head_file": "stdout.log", "omitted_bytes": 0, "received_bytes": 0, "retained_bytes": 0, "tail_file": null}}
+Collector errors: []
+
+Open incident.json for full retained details; critical.jsonl for mandatory events; events.jsonl for optional events; capture.json for head/tail omissions. Sort by sequence for the collector's receive order.

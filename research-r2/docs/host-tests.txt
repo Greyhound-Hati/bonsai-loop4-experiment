@@ -1,0 +1,23 @@
+test_bias_reader (test_extension.BiasTests.test_bias_reader) ... ok
+test_corpus (test_extension.CorpusTests.test_corpus) ... ok
+test_asymmetric (test_extension.Tests.test_asymmetric) ... ok
+test_bias (test_extension.Tests.test_bias) ... ok
+test_calibration (test_extension.Tests.test_calibration) ... ok
+test_catalog (test_extension.Tests.test_catalog) ... ok
+test_consensus (test_extension.Tests.test_consensus) ... ok
+test_effective (test_extension.Tests.test_effective) ... ok
+test_evidence (test_extension.Tests.test_evidence) ... ok
+test_format_repair (test_extension.Tests.test_format_repair) ... ok
+test_json (test_extension.Tests.test_json) ... ok
+test_memory_math (test_extension.Tests.test_memory_math) ... ok
+test_missing_cap (test_extension.Tests.test_missing_cap) ... ok
+test_pq2_and_build (test_extension.Tests.test_pq2_and_build) ... ok
+test_request (test_extension.Tests.test_request) ... ok
+test_schema (test_extension.Tests.test_schema) ... ok
+test_startup (test_extension.Tests.test_startup) ... ok
+test_strict (test_extension.Tests.test_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.018s
+
+OK

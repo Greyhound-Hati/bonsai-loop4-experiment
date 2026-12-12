@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "suite": "copy",
+  "cases": [
+    {
+      "id": "copy-json",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Repeat the following lines verbatim, no code fences:\n{\"item\":\"product-00\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-01\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-02\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-03\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-04\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-05\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-06\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-07\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-08\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-09\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-10\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-11\",\"status\":\"valid\",\"quantity\":1}"
+        }
+      ],
+      "expected": "{\"item\":\"product-00\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-01\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-02\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-03\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-04\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-05\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-06\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-07\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-08\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-09\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-10\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-11\",\"status\":\"valid\",\"quantity\":1}"
+    },
+    {
+      "id": "copy-sql",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Repeat exactly the following text without markdown:\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;"
+        }
+      ],
+      "expected": "SELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;\nSELECT ProductID, SUM(Revenue) FROM Sales GROUP BY ProductID;"
+    },
+    {
+      "id": "edit-json",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Change quantity from 1 to 2 in each line. Output only the edited lines:\n{\"item\":\"product-00\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-01\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-02\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-03\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-04\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-05\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-06\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-07\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-08\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-09\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-10\",\"status\":\"valid\",\"quantity\":1}\n{\"item\":\"product-11\",\"status\":\"valid\",\"quantity\":1}"
+        }
+      ],
+      "expected": "{\"item\":\"product-00\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-01\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-02\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-03\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-04\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-05\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-06\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-07\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-08\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-09\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-10\",\"status\":\"valid\",\"quantity\":2}\n{\"item\":\"product-11\",\"status\":\"valid\",\"quantity\":2}"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+[
+  {
+    "path": "../diagnostics-package/examples/diagnostics-settings.json",
+    "sha256": "2df4862a7ab28a906f8a56bea60befc763d3eb16ece2995b7d944c4ec22f0e7d"
+  },
+  {
+    "path": "../profiles/attention-only.json",
+    "sha256": "497b4354130a4392dcd5541da1bb00bcec317f7d9401b91031032552777f978a"
+  },
+  {
+    "path": "../profiles/batch-256-128.json",
+    "sha256": "40679a3d825d5fd905a0bde1712e45e10cf37e707673af4c9d80c136a72a33e3"
+  },
+  {
+    "path": "../profiles/batch-512-256.json",
+    "sha256": "f37410fbc0a4b6a5ba8a3cb597a10dfad06033bcde24946afc303cded2afbe31"
+  },
+  {
+    "path": "../profiles/batch-512-512.json",
+    "sha256": "2b7e8763f46f26301a00237993327b38ad99dd577cdeb7497ea410c643dd60db"
+  },
+  {
+    "path": "../profiles/budget-1024.json",
+    "sha256": "00fffe368443d074982d6db7b31e54d6888b8eaac729c29c0559d6b564b6c316"
+  },
+  {
+    "path": "../profiles/budget-2048.json",
+    "sha256": "461f597c2df7ab40bd9e300fe92bb1c1a49ba28f7df85b028afb5d2986c683b9"
+  },
+  {
+    "path": "../profiles/budget-256.json",
+    "sha256": "a6bb9b1362e197d6fd14c799a4a96161498dc0365d25e5d2eac54e0d3f6d0945"
+  },
+  {
+    "path": "../profiles/budget-512.json",
+    "sha256": "ca59443861385cab04e8c4273aa00ee87cf89291b2c5ccdd66133d1bbe6a31ef"
+  },
+  {
+    "path": "../profiles/budget-unrestricted.json",
+    "sha256": "ac54a6dc34f495a918a47d95d578fb4c027afb1849fa37fac33ecb39f92bc7f6"
+  },
+  {
+    "path": "../profiles/cache-reuse.json",
+    "sha256": "cf75e31dd6303c450b9fc32aac589430b5f1a6cc261f2dcc88feb4e835bcb393"
+  },
+  {
+    "path": "../profiles/context-16384.json",
+    "sha256": "5f34f03dc195a78c39ddd760d210b31f93bb130d65666a77f76cc4a57df5b615"
+  },
+  {
+    "path": "../profiles/context-2048.json",
+    "sha256": "9f98a48f1a14bd44e6465e24bb093f032dd921eeb6e3b241364a1d8f232dec2b"
+  },
+  {
+    "path": "../profiles/context-32768.json",
+    "sha256": "9a5069130c144de5e3af328b245f2813141ee4d8b85b499598a804e28e979cf5"
+  },
+  {
+    "path": "../profiles/context-65536.json",
+    "sha256": "fce473cab1dda6ea0c6af8c09c70f0fed2ee6e0def4c008097bce458ef324f0e"
+  },
+  {
+    "path": "../profiles/context-8192.json",
+    "sha256": "bb5f811218e050a3ab674ac333921ee9843685a41a58e6a448b0231ddde8fdb6"
+  },
+  {
+    "path": "../profiles/copy-ngram.json",
+    "sha256": "7911c5857e866b0c78f9b67444a89feac3d9fcab916268c43cbcbf306a35b0d3"
+  },
+  {
+    "path": "../profiles/copy-reference.json",
+    "sha256": "b28d40637355f04a831e8afb557c01d7ce7443d5a4b76c7cbe4584350c1f2792"
+  },
+  {
+    "path": "../profiles/delta-only.json",
+    "sha256": "6b485ca4adbd574c4c597fe0279a28691225f14baff402a2d9c4eec1bab59cf1"
+  },
+  {
+    "path": "../profiles/disabled.json",
+    "sha256": "efcbbee3e11e7d6739c899ca453be0509a9d4b7537da09ac7b14005cbccbc2b7"
+  },
+  {
+    "path": "../profiles/early.json",
+    "sha256": "28d034cccbc032d60f014fc8d29f2a8da0e90f96e82c8b5362d69d1e1bcb5c2c"
+  },
+  {
+    "path": "../profiles/euler-contrast.json",
+    "sha256": "bf3e6d60485b6357da40e0142db51b855d398af82999fbde1c342c85f8d6faf0"
+  },
+  {
+    "path": "../profiles/euler.json",
+    "sha256": "5a1ff977669d30f4808469a7f57d709e5993e2627c90139f08107fc98bb023aa"
+  },
+  {
+    "path": "../profiles/evidence-first.json",
+    "sha256": "4c65e0331886c8444753781bc336f3f6035bb3113983b3da528bece242f90cc0"
+  },
+  {
+    "path": "../profiles/first.json",
+    "sha256": "68d95f0d6e698bcbab0d38c9f28f55e14a258a7450c4349fbcbbe074f236916f"
+  },
+  {
+    "path": "../profiles/graph.json",
+    "sha256": "cb73cce72df4dadf86e622da6107bab521fcf76772554c22aa9f67b70b0cc908"
+  },
+  {
+    "path": "../profiles/last.json",
+    "sha256": "66011236d554ed24f80573175a92a692a7b78dac9f99ed7b2a05e92833735606"
+  },
+  {
+    "path": "../profiles/late.json",
+    "sha256": "3ebe7509911ba12706c6d97828f286d883433e96dc747ed17cb6078dd89870e7"
+  },
+  {
+    "path": "../profiles/layer10-full.json",
+    "sha256": "930df2d38663be12e02879f5531520b81a52eb52a0d0dfd98f93032c55e02149"
+  },
+  {
+    "path": "../profiles/layer10.json",
+    "sha256": "dea93ffd38563080ccb6d32a419abf7b661b76a458f43871387fbc3e0d0a766b"
+  },
+  {
+    "path": "../profiles/layer33-full.json",
+    "sha256": "36473f8936fe8d47fd466508a81c2dbe74edc262fd0c37239d3da4660e09313a"
+  },
+  {
+    "path": "../profiles/layer33.json",
+    "sha256": "bad7facbc39f86b5fd4897dfe83d72e9a65132478f55abb96db13ce8b7808a1a"
+  },
+  {
+    "path": "../profiles/logging-off.json",
+    "sha256": "d1a66cab5d1a181601df4b3d36e96a1a71405770561a6dac8cb3b95fc8f8365c"
+  },
+  {
+    "path": "../profiles/loop4-decay.json",
+    "sha256": "769e1498303d47865e086fdcb946d77a0cedffd5f19e3035caa2c752d0abef67"
+  },
+  {
+    "path": "../profiles/loop4.json",
+    "sha256": "7ca05b7ff949ed226d23782b52ada33fc55009d5255388dc74b848952052a980"
+  },
+  {
+    "path": "../profiles/metrics.json",
+    "sha256": "8ec1a8642f2bec23b79d064fcf77374ced4992ae24e16a98b43cd28ef1262286"
+  },
+  {
+    "path": "../profiles/multi.json",
+    "sha256": "5e050e39254b25228130fa2e1894bf33688915d0ee35255d9f5bcefda4c9fd27"
+  },
+  {
+    "path": "../profiles/ngram-simple.json",
+    "sha256": "90f56894a1997a713bda10e462b94b9b0c8a173ceb2131c3b18e496864d3dbf5"
+  },
+  {
+    "path": "../profiles/ngram.json",
+    "sha256": "534e46ecb078016344235a5adb619055c66ee6f6470747450826df9df30f7895"
+  },
+  {
+    "path": "../profiles/prefill.json",
+    "sha256": "ef0640b23ede6bc9485cae1288c0bab75b4c0416118ac6687a5e8371459b5a5a"
+  },
+  {
+    "path": "../profiles/q4-cache.json",
+    "sha256": "9f98a48f1a14bd44e6465e24bb093f032dd921eeb6e3b241364a1d8f232dec2b"
+  },
+  {
+    "path": "../profiles/q8-cache.json",
+    "sha256": "f6c361b6028082a7001faad67475143b09712e58e896b0765af2349d3ae1e578"
+  },
+  {
+    "path": "../profiles/quality-disabled.json",
+    "sha256": "4d2f317d6ad6bf57b772f3c09983c60b9279c77fe632a208ead2ce10c7e4c034"
+  },
+  {
+    "path": "../profiles/quality-reference.json",
+    "sha256": "b28d40637355f04a831e8afb557c01d7ce7443d5a4b76c7cbe4584350c1f2792"
+  },
+  {
+    "path": "../profiles/reference-upstream-cache.json",
+    "sha256": "c510b524fd15693f3c0cf644e7b2bbea7fe42640c6711aa304a3b2e775c1408b"
+  },
+  {
+    "path": "../profiles/reference.json",
+    "sha256": "d8a5fad06ea5e4f4b64131ad75833e126e302a3874bc65f041c0d492d5e9fb9e"
+  },
+  {
+    "path": "../profiles/rys24-34.json",
+    "sha256": "8ad437c4c3112a7ea2d2f4f73ca051a707d0af5b337c9585d498a9026f93d0bb"
+  },
+  {
+    "path": "../profiles/rys29-33.json",
+    "sha256": "98f4382accad115063427aff9b6f4497e50880dbb3b57f4132183f714ede73ef"
+  },
+  {
+    "path": "../profiles/zero.json",
+    "sha256": "fa17be723461a731b63170b4526eb47445e16bc0a89fc9a4e8352d62f8cc098f"
+  },
+  {
+    "path": "BenchmarkJson.cs",
+    "sha256": "f66dcb194bde36a520413d5986d2c9de81141fc4a02585f4172606db1d24bfe6"
+  },
+  {
+    "path": "Campaign-Core.psm1",
+    "sha256": "718c8fb2f2a5f5af8050c4b0c8497e5bea1723a7ffc637f9addee40ac5d2d7f5"
+  },
+  {
+    "path": "Campaign-Engine.psm1",
+    "sha256": "42e8f8012c722c800ec90a11fb854cd18af21084af11f6de68da84d8b51679f8"
+  },
+  {
+    "path": "CampaignGuard.cs",
+    "sha256": "6d472f0773786fb3156f6a03d7aac868fcbea798994dfd48e43124e81cf5e804"
+  },
+  {
+    "path": "Diagnostics-Bridge.psm1",
+    "sha256": "08e82ca34df52ece5cc8551bcf2c7dc7399ceed2e6c6cc5e187370af2c1cb58d"
+  },
+  {
+    "path": "LocalHttp.cs",
+    "sha256": "9c2bf8781258fa606fffdfa8d0d00ea73fee0984b10501675a74d31f970c83be"
+  },
+  {
+    "path": "Run-Campaign.ps1",
+    "sha256": "ae43f6fa1aa181dd229be217d55f44460892b8d5180a2ed19af36e15a813cb35"
+  },
+  {
+    "path": "Runtime-Bridge.ps1",
+    "sha256": "68974a8e92532f013d6047971425bc366fd6d2f7f2cfcd0c49536ab002917328"
+  },
+  {
+    "path": "Start-BenchmarkLab.ps1",
+    "sha256": "aa89f052b8d5891c45d788ecfa6ad828d19348e34bb4e8c6e3f9df009642e609"
+  },
+  {
+    "path": "bank/diagnostic-v1.json",
+    "sha256": "4c639eb1c092b84dac9557ca79a2835fdb22a26f202c46d4242b39718037352c"
+  },
+  {
+    "path": "web/app.js",
+    "sha256": "565df82714fa76e0a124d47f03c85c44eda6636c92535e3581ffb99c792d5833"
+  },
+  {
+    "path": "web/index.html",
+    "sha256": "83c77a37c3104727afa0df030bc3797c68fd6b9fc73d510822ca5a49713fc60d"
+  },
+  {
+    "path": "web/style.css",
+    "sha256": "2eb54d3e34bfe483da1b1a7eb525fd9c2447422d3b8cf434f73a6f512e3c9c39"
+  }
+]

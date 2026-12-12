@@ -1,0 +1,2841 @@
+{
+  "synthetic": true,
+  "schema_version": 1,
+  "fixture_id": "ui-r2-screen",
+  "cases": [
+    {
+      "id": "Q-01",
+      "domain": "Math",
+      "prompt": "Synthetic Math fixture 1"
+    },
+    {
+      "id": "Q-02",
+      "domain": "Math",
+      "prompt": "Synthetic Math fixture 2"
+    },
+    {
+      "id": "Q-03",
+      "domain": "Math",
+      "prompt": "Synthetic Math fixture 3"
+    },
+    {
+      "id": "Q-04",
+      "domain": "Math",
+      "prompt": "Synthetic Math fixture 4"
+    },
+    {
+      "id": "Q-05",
+      "domain": "Math",
+      "prompt": "Synthetic Math fixture 5"
+    },
+    {
+      "id": "Q-06",
+      "domain": "Math",
+      "prompt": "Synthetic Math fixture 6"
+    },
+    {
+      "id": "Q-07",
+      "domain": "Math",
+      "prompt": "Synthetic Math fixture 7"
+    },
+    {
+      "id": "Q-08",
+      "domain": "Math",
+      "prompt": "Synthetic Math fixture 8"
+    },
+    {
+      "id": "Q-09",
+      "domain": "Logic",
+      "prompt": "Synthetic Logic fixture 9"
+    },
+    {
+      "id": "Q-10",
+      "domain": "Logic",
+      "prompt": "Synthetic Logic fixture 10"
+    },
+    {
+      "id": "Q-11",
+      "domain": "Logic",
+      "prompt": "Synthetic Logic fixture 11"
+    },
+    {
+      "id": "Q-12",
+      "domain": "Logic",
+      "prompt": "Synthetic Logic fixture 12"
+    },
+    {
+      "id": "Q-13",
+      "domain": "Logic",
+      "prompt": "Synthetic Logic fixture 13"
+    },
+    {
+      "id": "Q-14",
+      "domain": "Logic",
+      "prompt": "Synthetic Logic fixture 14"
+    },
+    {
+      "id": "Q-15",
+      "domain": "Logic",
+      "prompt": "Synthetic Logic fixture 15"
+    },
+    {
+      "id": "Q-16",
+      "domain": "Logic",
+      "prompt": "Synthetic Logic fixture 16"
+    },
+    {
+      "id": "Q-17",
+      "domain": "Instructions",
+      "prompt": "Synthetic Instructions fixture 17"
+    },
+    {
+      "id": "Q-18",
+      "domain": "Instructions",
+      "prompt": "Synthetic Instructions fixture 18"
+    },
+    {
+      "id": "Q-19",
+      "domain": "Instructions",
+      "prompt": "Synthetic Instructions fixture 19"
+    },
+    {
+      "id": "Q-20",
+      "domain": "Instructions",
+      "prompt": "Synthetic Instructions fixture 20"
+    },
+    {
+      "id": "Q-21",
+      "domain": "Instructions",
+      "prompt": "Synthetic Instructions fixture 21"
+    },
+    {
+      "id": "Q-22",
+      "domain": "Instructions",
+      "prompt": "Synthetic Instructions fixture 22"
+    },
+    {
+      "id": "Q-23",
+      "domain": "Instructions",
+      "prompt": "Synthetic Instructions fixture 23"
+    },
+    {
+      "id": "Q-24",
+      "domain": "Instructions",
+      "prompt": "Synthetic Instructions fixture 24"
+    },
+    {
+      "id": "Q-25",
+      "domain": "Tools",
+      "prompt": "Synthetic Tools fixture 25"
+    },
+    {
+      "id": "Q-26",
+      "domain": "Tools",
+      "prompt": "Synthetic Tools fixture 26"
+    },
+    {
+      "id": "Q-27",
+      "domain": "Tools",
+      "prompt": "Synthetic Tools fixture 27"
+    },
+    {
+      "id": "Q-28",
+      "domain": "Tools",
+      "prompt": "Synthetic Tools fixture 28"
+    },
+    {
+      "id": "Q-29",
+      "domain": "Tools",
+      "prompt": "Synthetic Tools fixture 29"
+    },
+    {
+      "id": "Q-30",
+      "domain": "Tools",
+      "prompt": "Synthetic Tools fixture 30"
+    },
+    {
+      "id": "Q-31",
+      "domain": "Tools",
+      "prompt": "Synthetic Tools fixture 31"
+    },
+    {
+      "id": "Q-32",
+      "domain": "Tools",
+      "prompt": "Synthetic Tools fixture 32"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "ref",
+      "name": "Reference",
+      "protected": true,
+      "revision": 1,
+      "runtimeId": "stock-demo",
+      "config": {
+        "schema_version": 1,
+        "loops": [],
+        "runtime": {
+          "context": 2048,
+          "batch": 64,
+          "ubatch": 64,
+          "slots": 1,
+          "flash_attention": "on",
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "ram_cache_mib": 0,
+          "checkpoints": 0,
+          "checkpoint_every_tokens": 0
+        },
+        "cuda": {
+          "prefill_opt": "auto",
+          "graph_opt": "auto",
+          "batch_invariant": false
+        },
+        "speculation": {
+          "type": "none",
+          "match": 24,
+          "min_draft": 8,
+          "max_draft": 16
+        },
+        "reasoning": {
+          "budget": -1,
+          "prompt_profile": "original"
+        },
+        "generation": {
+          "max_tokens": 128,
+          "temperature": 0,
+          "seed": 42
+        },
+        "logging": {
+          "mode": "standard",
+          "gpu_sample_seconds": 2,
+          "transcripts": "benchmark",
+          "campaign_budget_mib": 1024,
+          "diagnostic_budget_mib": 8,
+          "retention": "manual"
+        }
+      }
+    },
+    {
+      "id": "loop125",
+      "name": "Loop4 · 0.125",
+      "protected": false,
+      "revision": 1,
+      "runtimeId": "experimental-demo",
+      "config": {
+        "schema_version": 1,
+        "loops": [
+          {
+            "first": 28,
+            "last": 31,
+            "passes": 2,
+            "mode": "residual",
+            "strengths": [
+              1,
+              0.125
+            ],
+            "hidden_contrast": 0
+          }
+        ],
+        "runtime": {
+          "context": 2048,
+          "batch": 64,
+          "ubatch": 64,
+          "slots": 1,
+          "flash_attention": "on",
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "ram_cache_mib": 0,
+          "checkpoints": 0,
+          "checkpoint_every_tokens": 0
+        },
+        "cuda": {
+          "prefill_opt": "auto",
+          "graph_opt": "auto",
+          "batch_invariant": false
+        },
+        "speculation": {
+          "type": "none",
+          "match": 24,
+          "min_draft": 8,
+          "max_draft": 16
+        },
+        "reasoning": {
+          "budget": -1,
+          "prompt_profile": "original"
+        },
+        "generation": {
+          "max_tokens": 128,
+          "temperature": 0,
+          "seed": 42
+        },
+        "logging": {
+          "mode": "standard",
+          "gpu_sample_seconds": 2,
+          "transcripts": "benchmark",
+          "campaign_budget_mib": 1024,
+          "diagnostic_budget_mib": 8,
+          "retention": "manual"
+        }
+      }
+    },
+    {
+      "id": "loop250",
+      "name": "Loop4 · 0.250",
+      "protected": false,
+      "revision": 1,
+      "runtimeId": "experimental-demo",
+      "config": {
+        "schema_version": 1,
+        "loops": [
+          {
+            "first": 28,
+            "last": 31,
+            "passes": 2,
+            "mode": "residual",
+            "strengths": [
+              1,
+              0.25
+            ],
+            "hidden_contrast": 0
+          }
+        ],
+        "runtime": {
+          "context": 2048,
+          "batch": 64,
+          "ubatch": 64,
+          "slots": 1,
+          "flash_attention": "on",
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "ram_cache_mib": 0,
+          "checkpoints": 0,
+          "checkpoint_every_tokens": 0
+        },
+        "cuda": {
+          "prefill_opt": "auto",
+          "graph_opt": "auto",
+          "batch_invariant": false
+        },
+        "speculation": {
+          "type": "none",
+          "match": 24,
+          "min_draft": 8,
+          "max_draft": 16
+        },
+        "reasoning": {
+          "budget": -1,
+          "prompt_profile": "original"
+        },
+        "generation": {
+          "max_tokens": 128,
+          "temperature": 0,
+          "seed": 42
+        },
+        "logging": {
+          "mode": "standard",
+          "gpu_sample_seconds": 2,
+          "transcripts": "benchmark",
+          "campaign_budget_mib": 1024,
+          "diagnostic_budget_mib": 8,
+          "retention": "manual"
+        }
+      }
+    },
+    {
+      "id": "l24",
+      "name": "Layers 24–27 · 0.125",
+      "protected": true,
+      "revision": 1,
+      "runtimeId": "experimental-demo",
+      "config": {
+        "schema_version": 1,
+        "loops": [
+          {
+            "first": 24,
+            "last": 27,
+            "passes": 2,
+            "mode": "residual",
+            "strengths": [
+              1,
+              0.125
+            ],
+            "hidden_contrast": 0
+          }
+        ],
+        "runtime": {
+          "context": 2048,
+          "batch": 64,
+          "ubatch": 64,
+          "slots": 1,
+          "flash_attention": "on",
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "ram_cache_mib": 0,
+          "checkpoints": 0,
+          "checkpoint_every_tokens": 0
+        },
+        "cuda": {
+          "prefill_opt": "auto",
+          "graph_opt": "auto",
+          "batch_invariant": false
+        },
+        "speculation": {
+          "type": "none",
+          "match": 24,
+          "min_draft": 8,
+          "max_draft": 16
+        },
+        "reasoning": {
+          "budget": -1,
+          "prompt_profile": "original"
+        },
+        "generation": {
+          "max_tokens": 128,
+          "temperature": 0,
+          "seed": 42
+        },
+        "logging": {
+          "mode": "standard",
+          "gpu_sample_seconds": 2,
+          "transcripts": "benchmark",
+          "campaign_budget_mib": 1024,
+          "diagnostic_budget_mib": 8,
+          "retention": "manual"
+        }
+      }
+    },
+    {
+      "id": "l24b",
+      "name": "Layers 24–27 · 0.250",
+      "protected": true,
+      "revision": 1,
+      "runtimeId": "experimental-demo",
+      "config": {
+        "schema_version": 1,
+        "loops": [
+          {
+            "first": 24,
+            "last": 27,
+            "passes": 2,
+            "mode": "residual",
+            "strengths": [
+              1,
+              0.25
+            ],
+            "hidden_contrast": 0
+          }
+        ],
+        "runtime": {
+          "context": 2048,
+          "batch": 64,
+          "ubatch": 64,
+          "slots": 1,
+          "flash_attention": "on",
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "ram_cache_mib": 0,
+          "checkpoints": 0,
+          "checkpoint_every_tokens": 0
+        },
+        "cuda": {
+          "prefill_opt": "auto",
+          "graph_opt": "auto",
+          "batch_invariant": false
+        },
+        "speculation": {
+          "type": "none",
+          "match": 24,
+          "min_draft": 8,
+          "max_draft": 16
+        },
+        "reasoning": {
+          "budget": -1,
+          "prompt_profile": "original"
+        },
+        "generation": {
+          "max_tokens": 128,
+          "temperature": 0,
+          "seed": 42
+        },
+        "logging": {
+          "mode": "standard",
+          "gpu_sample_seconds": 2,
+          "transcripts": "benchmark",
+          "campaign_budget_mib": 1024,
+          "diagnostic_budget_mib": 8,
+          "retention": "manual"
+        }
+      }
+    },
+    {
+      "id": "l32",
+      "name": "Layers 32–35 · 0.125",
+      "protected": true,
+      "revision": 1,
+      "runtimeId": "experimental-demo",
+      "config": {
+        "schema_version": 1,
+        "loops": [
+          {
+            "first": 32,
+            "last": 35,
+            "passes": 2,
+            "mode": "residual",
+            "strengths": [
+              1,
+              0.125
+            ],
+            "hidden_contrast": 0
+          }
+        ],
+        "runtime": {
+          "context": 2048,
+          "batch": 64,
+          "ubatch": 64,
+          "slots": 1,
+          "flash_attention": "on",
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "ram_cache_mib": 0,
+          "checkpoints": 0,
+          "checkpoint_every_tokens": 0
+        },
+        "cuda": {
+          "prefill_opt": "auto",
+          "graph_opt": "auto",
+          "batch_invariant": false
+        },
+        "speculation": {
+          "type": "none",
+          "match": 24,
+          "min_draft": 8,
+          "max_draft": 16
+        },
+        "reasoning": {
+          "budget": -1,
+          "prompt_profile": "original"
+        },
+        "generation": {
+          "max_tokens": 128,
+          "temperature": 0,
+          "seed": 42
+        },
+        "logging": {
+          "mode": "standard",
+          "gpu_sample_seconds": 2,
+          "transcripts": "benchmark",
+          "campaign_budget_mib": 1024,
+          "diagnostic_budget_mib": 8,
+          "retention": "manual"
+        }
+      }
+    },
+    {
+      "id": "layer10",
+      "name": "Layer 10 ×3",
+      "protected": false,
+      "revision": 1,
+      "runtimeId": "experimental-demo",
+      "config": {
+        "schema_version": 1,
+        "loops": [
+          {
+            "first": 10,
+            "last": 10,
+            "passes": 3,
+            "mode": "residual",
+            "strengths": [
+              1,
+              0.125,
+              0.125
+            ],
+            "hidden_contrast": 0
+          }
+        ],
+        "runtime": {
+          "context": 2048,
+          "batch": 64,
+          "ubatch": 64,
+          "slots": 1,
+          "flash_attention": "on",
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "ram_cache_mib": 0,
+          "checkpoints": 0,
+          "checkpoint_every_tokens": 0
+        },
+        "cuda": {
+          "prefill_opt": "auto",
+          "graph_opt": "auto",
+          "batch_invariant": false
+        },
+        "speculation": {
+          "type": "none",
+          "match": 24,
+          "min_draft": 8,
+          "max_draft": 16
+        },
+        "reasoning": {
+          "budget": -1,
+          "prompt_profile": "original"
+        },
+        "generation": {
+          "max_tokens": 128,
+          "temperature": 0,
+          "seed": 42
+        },
+        "logging": {
+          "mode": "standard",
+          "gpu_sample_seconds": 2,
+          "transcripts": "benchmark",
+          "campaign_budget_mib": 1024,
+          "diagnostic_budget_mib": 8,
+          "retention": "manual"
+        }
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "config": "ref",
+      "caseId": "Q-01",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.4,
+      "latency": 2.15,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-02",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 42.599999999999994,
+      "latency": 2.55,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-03",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.8,
+      "latency": 2.95,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-04",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 43,
+      "latency": 3.35,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-05",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 43.199999999999996,
+      "latency": 3.75,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-06",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.4,
+      "latency": 4.15,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-07",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.599999999999994,
+      "latency": 4.55,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-08",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 42.8,
+      "latency": 2.15,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-09",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 43,
+      "latency": 2.55,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-10",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 43.199999999999996,
+      "latency": 2.95,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-11",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 42.4,
+      "latency": 3.35,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-12",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.599999999999994,
+      "latency": 3.75,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-13",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.8,
+      "latency": 4.15,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-14",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 43,
+      "latency": 4.55,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-15",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 43.199999999999996,
+      "latency": 2.15,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-16",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 42.4,
+      "latency": 2.55,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-17",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.599999999999994,
+      "latency": 2.95,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-18",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.8,
+      "latency": 3.35,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-19",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 43,
+      "latency": 3.75,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-20",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 43.199999999999996,
+      "latency": 4.15,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-21",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": false,
+      "decode": 42.4,
+      "latency": 4.55,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-22",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.599999999999994,
+      "latency": 2.15,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-23",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.8,
+      "latency": 2.55,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-24",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 43,
+      "latency": 2.95,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-25",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 43.199999999999996,
+      "latency": 3.35,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-26",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 42.4,
+      "latency": 3.75,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-27",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.599999999999994,
+      "latency": 4.15,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-28",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.8,
+      "latency": 4.55,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-29",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 43,
+      "latency": 2.15,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-30",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 43.199999999999996,
+      "latency": 2.55,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-31",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 42.4,
+      "latency": 2.95,
+      "peak": 7200
+    },
+    {
+      "config": "ref",
+      "caseId": "Q-32",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 42.599999999999994,
+      "latency": 3.35,
+      "peak": 7200
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-01",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.7,
+      "latency": 2.22,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-02",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 39.9,
+      "latency": 2.62,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-03",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.1,
+      "latency": 3.02,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-04",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 40.300000000000004,
+      "latency": 3.42,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-05",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 3.82,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-06",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.7,
+      "latency": 4.22,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-07",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.9,
+      "latency": 4.62,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-08",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.1,
+      "latency": 2.22,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-09",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.300000000000004,
+      "latency": 2.62,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-10",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 3.02,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-11",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 39.7,
+      "latency": 3.42,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-12",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.9,
+      "latency": 3.82,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-13",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.1,
+      "latency": 4.22,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-14",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.300000000000004,
+      "latency": 4.62,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-15",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 2.22,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-16",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 39.7,
+      "latency": 2.62,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-17",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.9,
+      "latency": 3.02,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-18",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.1,
+      "latency": 3.42,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-19",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.300000000000004,
+      "latency": 3.82,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-20",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 4.22,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-21",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": false,
+      "decode": 39.7,
+      "latency": 4.62,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-22",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.9,
+      "latency": 2.22,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-23",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.1,
+      "latency": 2.62,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-24",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.300000000000004,
+      "latency": 3.02,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-25",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 3.42,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-26",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.7,
+      "latency": 3.82,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-27",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.9,
+      "latency": 4.22,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-28",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.1,
+      "latency": 4.62,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-29",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.300000000000004,
+      "latency": 2.22,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-30",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 2.62,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-31",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.7,
+      "latency": 3.02,
+      "peak": 7310
+    },
+    {
+      "config": "loop125",
+      "caseId": "Q-32",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 39.9,
+      "latency": 3.42,
+      "peak": 7310
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-01",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.2,
+      "latency": 2.27,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-02",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.4,
+      "latency": 2.67,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-03",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.6,
+      "latency": 3.07,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-04",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.800000000000004,
+      "latency": 3.47,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-05",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 3.87,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-06",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.2,
+      "latency": 4.27,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-07",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.4,
+      "latency": 4.67,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-08",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.6,
+      "latency": 2.27,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-09",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.800000000000004,
+      "latency": 2.67,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-10",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 3.07,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-11",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.2,
+      "latency": 3.47,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-12",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.4,
+      "latency": 3.87,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-13",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.6,
+      "latency": 4.27,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-14",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.800000000000004,
+      "latency": 4.67,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-15",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 2.27,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-16",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.2,
+      "latency": 2.67,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-17",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.4,
+      "latency": 3.07,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-18",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.6,
+      "latency": 3.47,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-19",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.800000000000004,
+      "latency": 3.87,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-20",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 4.27,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-21",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.2,
+      "latency": 4.67,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-22",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.4,
+      "latency": 2.27,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-23",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.6,
+      "latency": 2.67,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-24",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.800000000000004,
+      "latency": 3.07,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-25",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 3.47,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-26",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.2,
+      "latency": 3.87,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-27",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.4,
+      "latency": 4.27,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-28",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.6,
+      "latency": 4.67,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-29",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.800000000000004,
+      "latency": 2.27,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-30",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 2.67,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-31",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.2,
+      "latency": 3.07,
+      "peak": 7400
+    },
+    {
+      "config": "loop250",
+      "caseId": "Q-32",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.4,
+      "latency": 3.47,
+      "peak": 7400
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-01",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.1,
+      "latency": 2.18,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-02",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 41.3,
+      "latency": 2.58,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-03",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.5,
+      "latency": 2.98,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-04",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 41.7,
+      "latency": 3.38,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-05",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.9,
+      "latency": 3.78,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-06",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.1,
+      "latency": 4.18,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-07",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.3,
+      "latency": 4.58,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-08",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 41.5,
+      "latency": 2.18,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-09",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.7,
+      "latency": 2.58,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-10",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.9,
+      "latency": 2.98,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-11",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 41.1,
+      "latency": 3.38,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-12",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.3,
+      "latency": 3.78,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-13",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.5,
+      "latency": 4.18,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-14",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.7,
+      "latency": 4.58,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-15",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.9,
+      "latency": 2.18,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-16",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 41.1,
+      "latency": 2.58,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-17",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.3,
+      "latency": 2.98,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-18",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.5,
+      "latency": 3.38,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-19",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.7,
+      "latency": 3.78,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-20",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.9,
+      "latency": 4.18,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-21",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": false,
+      "decode": 41.1,
+      "latency": 4.58,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-22",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.3,
+      "latency": 2.18,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-23",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.5,
+      "latency": 2.58,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-24",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.7,
+      "latency": 2.98,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-25",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.9,
+      "latency": 3.38,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-26",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.1,
+      "latency": 3.78,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-27",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.3,
+      "latency": 4.18,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-28",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.5,
+      "latency": 4.58,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-29",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.7,
+      "latency": 2.18,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-30",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.9,
+      "latency": 2.58,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-31",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 41.1,
+      "latency": 2.98,
+      "peak": 7270
+    },
+    {
+      "config": "l24",
+      "caseId": "Q-32",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 41.3,
+      "latency": 3.38,
+      "peak": 7270
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-01",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.800000000000004,
+      "latency": 2.25,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-02",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 39,
+      "latency": 2.65,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-03",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.2,
+      "latency": 3.05,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-04",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 39.400000000000006,
+      "latency": 3.45,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-05",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.6,
+      "latency": 3.85,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-06",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 38.800000000000004,
+      "latency": 4.25,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-07",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 4.65,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-08",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 39.2,
+      "latency": 2.25,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-09",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.400000000000006,
+      "latency": 2.65,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-10",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.6,
+      "latency": 3.05,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-11",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.800000000000004,
+      "latency": 3.45,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-12",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 3.85,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-13",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.2,
+      "latency": 4.25,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-14",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.400000000000006,
+      "latency": 4.65,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-15",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.6,
+      "latency": 2.25,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-16",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.800000000000004,
+      "latency": 2.65,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-17",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 3.05,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-18",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.2,
+      "latency": 3.45,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-19",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.400000000000006,
+      "latency": 3.85,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-20",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.6,
+      "latency": 4.25,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-21",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.800000000000004,
+      "latency": 4.65,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-22",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 2.25,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-23",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.2,
+      "latency": 2.65,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-24",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.400000000000006,
+      "latency": 3.05,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-25",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.6,
+      "latency": 3.45,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-26",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.800000000000004,
+      "latency": 3.85,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-27",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 39,
+      "latency": 4.25,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-28",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.2,
+      "latency": 4.65,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-29",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.400000000000006,
+      "latency": 2.25,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-30",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 39.6,
+      "latency": 2.65,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-31",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 38.800000000000004,
+      "latency": 3.05,
+      "peak": 7430
+    },
+    {
+      "config": "l24b",
+      "caseId": "Q-32",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 39,
+      "latency": 3.45,
+      "peak": 7430
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-01",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.1,
+      "latency": 2.21,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-02",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 40.3,
+      "latency": 2.61,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-03",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 3.01,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-04",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 40.7,
+      "latency": 3.41,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-05",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.9,
+      "latency": 3.81,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-06",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.1,
+      "latency": 4.21,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-07",
+      "domain": "Math",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.3,
+      "latency": 4.61,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-08",
+      "domain": "Math",
+      "status": "scored",
+      "pass": false,
+      "decode": 40.5,
+      "latency": 2.21,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-09",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.7,
+      "latency": 2.61,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-10",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.9,
+      "latency": 3.01,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-11",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 40.1,
+      "latency": 3.41,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-12",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.3,
+      "latency": 3.81,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-13",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 4.21,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-14",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.7,
+      "latency": 4.61,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-15",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.9,
+      "latency": 2.21,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-16",
+      "domain": "Logic",
+      "status": "scored",
+      "pass": false,
+      "decode": 40.1,
+      "latency": 2.61,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-17",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.3,
+      "latency": 3.01,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-18",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 3.41,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-19",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.7,
+      "latency": 3.81,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-20",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.9,
+      "latency": 4.21,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-21",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": false,
+      "decode": 40.1,
+      "latency": 4.61,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-22",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.3,
+      "latency": 2.21,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-23",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 2.61,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-24",
+      "domain": "Instructions",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.7,
+      "latency": 3.01,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-25",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.9,
+      "latency": 3.41,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-26",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 40.1,
+      "latency": 3.81,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-27",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.3,
+      "latency": 4.21,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-28",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.5,
+      "latency": 4.61,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-29",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.7,
+      "latency": 2.21,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-30",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": true,
+      "decode": 40.9,
+      "latency": 2.61,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-31",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 40.1,
+      "latency": 3.01,
+      "peak": 7330
+    },
+    {
+      "config": "l32",
+      "caseId": "Q-32",
+      "domain": "Tools",
+      "status": "scored",
+      "pass": false,
+      "decode": 40.3,
+      "latency": 3.41,
+      "peak": 7330
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-01",
+      "domain": "Math",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-02",
+      "domain": "Math",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-03",
+      "domain": "Math",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-04",
+      "domain": "Math",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-05",
+      "domain": "Math",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-06",
+      "domain": "Math",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-07",
+      "domain": "Math",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-08",
+      "domain": "Math",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-09",
+      "domain": "Logic",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-10",
+      "domain": "Logic",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-11",
+      "domain": "Logic",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-12",
+      "domain": "Logic",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-13",
+      "domain": "Logic",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-14",
+      "domain": "Logic",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-15",
+      "domain": "Logic",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-16",
+      "domain": "Logic",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-17",
+      "domain": "Instructions",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-18",
+      "domain": "Instructions",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-19",
+      "domain": "Instructions",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-20",
+      "domain": "Instructions",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-21",
+      "domain": "Instructions",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-22",
+      "domain": "Instructions",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-23",
+      "domain": "Instructions",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-24",
+      "domain": "Instructions",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-25",
+      "domain": "Tools",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-26",
+      "domain": "Tools",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-27",
+      "domain": "Tools",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-28",
+      "domain": "Tools",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-29",
+      "domain": "Tools",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-30",
+      "domain": "Tools",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-31",
+      "domain": "Tools",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    },
+    {
+      "config": "layer10",
+      "caseId": "Q-32",
+      "domain": "Tools",
+      "status": "invalid",
+      "pass": null,
+      "decode": null,
+      "latency": null,
+      "peak": null
+    }
+  ]
+}
