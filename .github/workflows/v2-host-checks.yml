@@ -32,6 +32,8 @@ jobs:
           persist-credentials: false
       - shell: powershell
         run: |
+          python scripts/v2-manifest.py --check
+          if ($LASTEXITCODE -ne 0) { throw 'Benchmark source package manifest mismatch' }
           ./scripts/test-windows.ps1
           ./benchmark-lab/tests/test-host.ps1
   windows-ui-source:

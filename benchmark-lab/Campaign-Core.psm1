@@ -33,7 +33,15 @@ function Confirm-BdbKit {
     $required=@('BenchmarkJson.cs','Campaign-Core.psm1','Campaign-Engine.psm1','CampaignGuard.cs','Diagnostics-Bridge.psm1','LocalHttp.cs','Run-Campaign.ps1','Runtime-Bridge.ps1','Start-BenchmarkLab.ps1','bank/diagnostic-v1.json','web/app.js','web/index.html','web/style.css','../diagnostics-package/examples/diagnostics-settings.json','../research-r2/research_ext/candidates.json')
     # Parent runtime package verifies canonical profiles in the packaged layout.
     $required+=@(Get-ChildItem -LiteralPath (Join-Path (Split-Path -Parent $script:HomeDir) 'profiles') -File -Filter '*.json'|ForEach-Object{'../profiles/'+$_.Name})
-    foreach($name in $required){$entry=@($manifest|Where-Object{$_.path -ceq $name});if($entry.Count -ne 1){throw "Missing or ambiguous kit manifest entry: $name"};$path=Join-Path $script:HomeDir $name;Assert-LabPath $path;if((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $entry[0].sha256){throw "Kit file hash mismatch: $name"}}
+    foreach($name in $required){
+        $entry=@($manifest|Where-Object{$_.path -ceq $name})
+        if($entry.Count -ne 1){throw "Missing or ambiguous kit manifest entry: $name"}
+        $path=Join-Path $script:HomeDir $name
+        Assert-LabPath $path
+        $expected=[string]$entry[0].sha256
+        $actual=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+        if($actual -cne $expected){throw "Kit file hash mismatch: $name; expected=$expected, actual=$actual, bytes=$((Get-Item -LiteralPath $path).Length)"}
+    }
 }
 function Get-BdbId { 'campaign-'+[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')+'-'+[guid]::NewGuid().ToString('N').Substring(0,8) }
 function Get-BdbCampaignPath([string]$Root,[string]$Id){if($Id -cnotmatch '^campaign-[0-9]{8}T[0-9]{9}Z-[a-f0-9]{8}$'){throw 'Invalid campaign ID'};$p=Join-Path $Root $Id;if(Test-Path -LiteralPath $p){Assert-LabPath $p};return $p}
