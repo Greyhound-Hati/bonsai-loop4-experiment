@@ -9,7 +9,7 @@ function Write-RecordJson([string]$Path,$Object) {
 function Save-RecordJson([string]$Path,$Object) {
     $tmp=$Path+'.tmp';$text=ConvertTo-Json -InputObject $Object -Depth 30
     [IO.File]::WriteAllText($tmp,$text,$script:Utf8)
-    if([IO.File]::Exists($Path)){[IO.File]::Replace($tmp,$Path,$null)}else{[IO.File]::Move($tmp,$Path)}
+    if([IO.File]::Exists($Path)){[IO.File]::Replace($tmp,$Path,[NullString]::Value)}else{[IO.File]::Move($tmp,$Path)}
 }
 function New-RecordId([string]$Prefix) { $Prefix+'-'+[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')+'-'+[Guid]::NewGuid().ToString('N').Substring(0,8) }
 function Get-RecordValue($Object,[string]$Name){if($null -ne $Object -and $null -ne $Object.PSObject.Properties[$Name]){$Object.$Name}}

@@ -34,3 +34,19 @@ jobs:
         run: |
           ./scripts/test-windows.ps1
           ./benchmark-lab/tests/test-host.ps1
+  windows-ui-source:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check desktop source in Debug only (no runtime or publish)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdk = @(dotnet --list-sdks | Where-Object { $_ -match '^10\.' })
+          if ($sdk.Count -eq 0) { throw 'Windows runner has no .NET 10 SDK; cannot verify desktop source.' }
+          dotnet build ./desktop/starter/BonsaiLoopLab.Desktop/BonsaiLoopLab.Desktop.csproj --configuration Debug
+          if ($LASTEXITCODE -ne 0) { throw 'Desktop source Debug check failed' }
+          dotnet run --project ./desktop/starter/BonsaiLoopLab.Core.Checks/BonsaiLoopLab.Core.Checks.csproj --configuration Debug
+          if ($LASTEXITCODE -ne 0) { throw 'Desktop core tests failed' }

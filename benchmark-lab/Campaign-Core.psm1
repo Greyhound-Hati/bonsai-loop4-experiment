@@ -15,7 +15,7 @@ function Save-BdbJson([string]$Path,$Object){
     try{$f.Write($bytes,0,$bytes.Length);$f.Flush($true)}finally{$f.Dispose()}
     # Windows readers may briefly hold the file; preserve the old checkpoint on failure.
     for($attempt=0;$attempt -lt 6;$attempt++){
-        try{if([IO.File]::Exists($Path)){[IO.File]::Replace($tmp,$Path,$null)}else{[IO.File]::Move($tmp,$Path)};return}
+        try{if([IO.File]::Exists($Path)){[IO.File]::Replace($tmp,$Path,[NullString]::Value)}else{[IO.File]::Move($tmp,$Path)};return}
         catch [IO.IOException]{if($attempt -eq 5){throw};Start-Sleep -Milliseconds (50*($attempt+1))}
     }
 }
@@ -43,7 +43,7 @@ function Get-BdbCatalog {
     if($research.schema_version -ne 1){throw 'Unsupported research capability catalogue schema'}
     # Source availability is not native GPU support. Until acceptance, never expose these as executable.
     $researchRows=@($research.candidates|ForEach-Object{
-        [pscustomobject]@{id=$_.id;group=$_.group;requires=@($_.requires);status='unverified';available=$false}
+        [pscustomobject]@{id=$_.id;group=$_.group;requires=@(Get-BdbValue $_ 'requires');status='unverified';available=$false}
     })
     [pscustomobject]@{research_candidates=$researchRows;profiles=@(Get-ChildItem -LiteralPath (Join-Path (Split-Path -Parent $script:HomeDir) 'profiles') -File -Filter '*.json'|Sort-Object Name|ForEach-Object{[pscustomobject]@{name=$_.BaseName;profile=(Read-BdbJson $_.FullName)}});suites=$script:Suites;categories=$script:Categories;bank_version='diagnostic-v1.1';bank_sha256=(Get-FileHash (Join-Path $script:HomeDir 'bank/diagnostic-v1.json') -Algorithm SHA256).Hash.ToLowerInvariant()}
 }
@@ -310,6 +310,6 @@ function Export-BdbComparison([string]$Dir,$State){
         $row=[ordered]@{queue_id=$e.id;profile=$e.name;stage=$e.stage;role=$e.role;status=$e.status;category=$c.Name;wall_ms=$e.wall_ms}
         foreach($field in $c.Value.PSObject.Properties){$row[$field.Name]=$field.Value};[pscustomobject]$row
     }}}
-    if(@($rows).Count){$tmp=Join-Path $Dir ('comparison.tmp-'+[guid]::NewGuid().ToString('N'));$rows|Export-Csv -LiteralPath $tmp -NoTypeInformation -Encoding UTF8;$dest=Join-Path $Dir 'comparison.csv';if(Test-Path -LiteralPath $dest){[IO.File]::Replace($tmp,$dest,$null)}else{[IO.File]::Move($tmp,$dest)}}
+    if(@($rows).Count){$tmp=Join-Path $Dir ('comparison.tmp-'+[guid]::NewGuid().ToString('N'));$rows|Export-Csv -LiteralPath $tmp -NoTypeInformation -Encoding UTF8;$dest=Join-Path $Dir 'comparison.csv';if(Test-Path -LiteralPath $dest){[IO.File]::Replace($tmp,$dest,[NullString]::Value)}else{[IO.File]::Move($tmp,$dest)}}
 }
 Export-ModuleMember -Function *-Bdb*
