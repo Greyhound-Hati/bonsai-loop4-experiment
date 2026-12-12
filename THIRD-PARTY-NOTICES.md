@@ -1,0 +1,25 @@
+# Upstream credits and redistribution status
+
+**Bonsai Loop4 is an independent experiment by Greyhound-Hati. It is not a PrismML, ggml, llama.cpp, or AtomicChat release and is not endorsed by those projects.**
+
+| Project | Role here |
+|---|---|
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) and [ggml](https://github.com/ggml-org/ggml) | Upstream inference engine and tensor library, respectively. Their contributors provide the core runtime. [Original upstream license at the pinned Prism revision](https://github.com/PrismML-Eng/llama.cpp/blob/cefef7c9d1415814ef2d00ca721ee1b8a6984d55/LICENSE); the unmodified text is included in [UPSTREAM-LICENSE.txt](UPSTREAM-LICENSE.txt). |
+| [PrismML llama.cpp fork](https://github.com/PrismML-Eng/llama.cpp/tree/cefef7c9d1415814ef2d00ca721ee1b8a6984d55) and [Bonsai 2.5 27B GGUF](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/tree/28a7093cc25bc151cc2b284c5570f12ce343fdcf) | The exact Prism fork supplies the reference and patched runtimes. The original, separately acquired GGUF supplies the weights. This repository does not redistribute any model weights. |
+| [AtomicChat's Bonsai Loop4 experiment](https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Loop4-GGUF) | The experimental reference for repeating a four-layer block. AtomicChat's model card labels its model Apache-2.0. This kit does not bundle its weights or rely on its model license to redistribute the engine. |
+| [Geiping et al., *Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach*](https://arxiv.org/abs/2502.05171) and [llama.cpp's Nanbeige implementation](https://github.com/PrismML-Eng/llama.cpp/blob/cefef7c9d1415814ef2d00ca721ee1b8a6984d55/src/models/nanbeige.cpp) | Related recurrent-depth research and an engine comparison point. Neither is presented as proof that this patch is equivalent to those systems or improves model quality. |
+| [Jimver/cuda-toolkit](https://github.com/Jimver/cuda-toolkit/tree/b8bf9c6c28f8a92fbb04dcfcaee872e60c57462d) and [GitHub Actions](https://github.com/actions) | Build-time infrastructure, not runtime files in the distribution. |
+
+This project's contribution is the patch generator that maps 64 physical layers to 68 logical visits on the pinned Prism runtime, reuses weight references for the four repeated layers, and provides the matched Windows build and validation harness. It does not claim authorship of the underlying model, engine, or the idea of layer looping. The repository's MIT license covers the project's own contribution, not independently licensed third-party parts.
+
+## Binary distribution status: not cleared
+
+The hosted build runs independently of distribution approval. Its public upload step is limited to build evidence, not executables or DLLs. A successful compile and smoke test do not validate inference or clear redistribution.
+
+For any candidate ZIP, review its exact SHA-256 manifest, native PE imports, build link inputs and embedded UI asset/dependency list against the versions actually built. Keep verbatim applicable copyright, license and NOTICE files alongside the binaries, with a component index and any required source or written offer. The pinned source already contains native notices, including cpp-httplib, nlohmann/json, miniaudio and stb; it also includes third-party UI code and static assets. A root MIT file, an npm lockfile, or a filename exclusion is not a complete record of embedded and statically linked components. Inclusion of a component in the source/build environment does not necessarily mean it is redistributed.
+
+- **NVIDIA:** [CUDA 13.3 EULA and supplement](https://docs.nvidia.com/cuda/archive/13.3.0/eula/index.html). CUDA driver, toolkit, and runtime DLLs are not intended to be bundled. User obtains the [separate pinned runtime DLL archive](https://github.com/PrismML-Eng/llama.cpp/releases/tag/prism-b12368-cefef7c) from upstream. Confirm imports and link inputs before concluding the candidate contains no CUDA redistributable components.
+- **Microsoft:** [Visual Studio 2022 Distributable Code](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) and [official supported VC++ runtime installer](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/). Compiler use does not authorize bundling arbitrary toolchain DLLs. Microsoft VC/OpenMP runtime binaries are not intended to be bundled; check the staged files, imports and link inputs.
+- **Embedded Web UI:** the kit builds the pinned source UI from its lockfile. Resolve the actual bundled modules, fonts/icons and other static assets before release; preserve their original license/notice text and any applicable additional conditions. An installed dependency inventory is a starting point, not binary clearance.
+
+No model files, NVIDIA package or Microsoft installer should be republished here. Unresolved attribution, provenance, or terms for a bundled component keep the ZIP on hold. Any distributed candidate must be marked experimental and independent and carry the notices for its exact contents.

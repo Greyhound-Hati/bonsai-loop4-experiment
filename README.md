@@ -21,7 +21,7 @@ The runtime has the same physical pointers for repeated weights; this does not p
 
 Extract the **source ZIP** into a new empty `F:\Bonsai-Loop4-buildkit` folder. This folder must be separate from the compiled test directory `F:\Bonsai-Loop4`. Do not extract into any existing llama.cpp or PrismML folder. There is no need to run the Python or CI scripts locally.
 
-Create a new EMPTY public repository at https://github.com/new, for example `bonsai-loop4-experiment`. Do not add a README or other files when creating it. A public repository with a standard hosted runner normally has free Actions compute under GitHub's applicable terms. Do not enable paid or self-hosted runners. The job is manual only; artifacts are retained for seven days. No model files or personal configuration belong in the repository.
+Create a new EMPTY public repository at https://github.com/new, for example `bonsai-loop4-experiment`. Do not add a README or other files when creating it. A public repository with a standard hosted runner normally has free Actions compute under GitHub's applicable terms. Do not enable paid or self-hosted runners. The dedicated build branch can trigger hosted CI; compile evidence is retained for seven days. The hosted workflow does not upload executables or DLLs. No model files or personal configuration belong in the repository.
 
 Use the already installed Git in PowerShell, from a new window:
 
@@ -50,13 +50,13 @@ On the repository's Actions tab, choose **Build Bonsai Loop4 (experimental)** â†
 1. Fetches the exact upstream commit into `.build-work/prism-src`; runs patch fixture tests and `git apply --check` against the real checkout. No source changes during the dry run.
 2. Installs the pinned CUDA development toolkit on the disposable hosted runner, not on your PC. CUDA installer and UI dependencies are third-party network inputs; no elevated local commands are needed.
 3. Builds the stock server and stages its binaries, applies the patch to the isolated checkout, then builds and stages the experimental server with the same settings. Both include source-built Web UI; HTTPS and subprocess-based server tools are disabled for this local text experiment. The build reuses an intermediate build directory, but final baseline and experimental executables/DLLs are separately packaged. It checks that both contain the CUDA backend and that `--version` executes on the build runner.
-4. Creates a manifest, exact source diff, upstream license and build provenance. Uploads the artifact only if all steps succeed.
+4. Creates a manifest, exact source diff, upstream license and build provenance. Uploads compile evidence only after the build succeeds; no runtime archive is uploaded.
 
 The first real checkout, Windows build and GPU tests have not been performed at kit preparation time. A failed anchor, CUDA install, compilation, UI build, missing DLL or smoke test is a blocker. Do not skip checks, change the commit, use unsupported compiler flags or substitute DLLs. Save the build log to diagnose. The Windows runner may run out of disk/time; if so, adjust the build only after reviewing the failure, without changing your local PC.
 
 ## 3. Prepare the separate test folder (only after a successful build)
 
-1. Download the Actions artifact `Bonsai-Loop4-v0.1.0-win-x64-cuda13.3-UNVALIDATED` from the successful workflow run. Extract **directly** into a new `F:\Bonsai-Loop4` folder, not into the source kit or your existing installation.
+1. Obtain a separately cleared runtime ZIP. The compile-evidence artifact is not a runtime and must not be used for this step. Extract **directly** into a new `F:\Bonsai-Loop4` folder, not into the source kit or your existing installation.
 2. Download the official CUDA runtime DLL ZIP from the exact release: https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12368-cefef7c/cudart-llama-bin-win-cuda-13.3-x64.zip . Save the intact ZIP in `F:\Bonsai-Loop4`.
 3. Copy an existing matching non-MTP original GGUF, or download from the pinned model page above, into `F:\Bonsai-Loop4\models\Ternary-Bonsai-2.5-27B-PTQ1_0.gguf`. A copy avoids touching any model store. The launcher will reject MTP/abliterated/different revision files rather than guessing. You can compare the SHA-256 using `Get-FileHash -Algorithm SHA256 -LiteralPath ...`.
 4. Verify the artifact and official archive before extracting any CUDA DLLs:
@@ -119,13 +119,8 @@ For each, the browser address is http://127.0.0.1:18081 . Start with the short r
 
 Stop only the experimental server (Ctrl+C in its window), close its browser tab and PowerShell, then use your original setup as before. After preserving any logs you want, the new test folder can be deleted manually. Keep the source kit separately if you want to rebuild. Do not mix project DLLs between the two runtime folders or with another installation. No existing files should need restoration. A GPU driver reset, out-of-memory condition, system instability or shared resource contention can nevertheless affect unrelated programs. The launch guard is not a hardware safety certification. Stop on failure; don't increase power limits, modify TDR or disable protections.
 
-## Source references and licensing
+## Credits, licenses, and distribution
 
-- https://github.com/PrismML-Eng/llama.cpp/releases/tag/prism-b12368-cefef7c
-- https://github.com/PrismML-Eng/llama.cpp/tree/cefef7c9d1415814ef2d00ca721ee1b8a6984d55/src
-- https://github.com/PrismML-Eng/llama.cpp/blob/cefef7c9d1415814ef2d00ca721ee1b8a6984d55/LICENSE
-- https://github.com/Jimver/cuda-toolkit/tree/b8bf9c6c28f8a92fbb04dcfcaee872e60c57462d
-- https://docs.nvidia.com/cuda/archive/13.3.0/cuda-installation-guide-microsoft-windows/index.html
-- https://github.com/ggml-org/llama.cpp/blob/master/src/models/nanbeige.cpp
+Bonsai Loop4 is an independent experimental project, not an official PrismML release. This project adds a shared-weight layer-looping patch and build/validation kit to a pinned PrismML fork of llama.cpp and ggml. It credits AtomicChat's Bonsai Loop4 experiment as the experimental reference.
 
-Upstream PrismML/llama.cpp MIT notices must be retained for derivative source/binaries; this workflow copies the original LICENSE. The NVIDIA runtime package is deliberately obtained separately from the vendor/upstream release rather than republished in this artifact. Before public release of modified binaries, verify all third-party notices and redistribution terms; this experimental build kit is not a legal review or production release. The model license is separate from the runtime license.
+See [upstream credits and third-party notices](THIRD-PARTY-NOTICES.md), the [original pinned upstream license](UPSTREAM-LICENSE.txt), and the [license for this kit's own contribution](LICENSE). A successful hosted build does not authorize publication. The hosted workflow uploads only compile evidence while binary distribution is on hold.
