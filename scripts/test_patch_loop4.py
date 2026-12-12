@@ -69,6 +69,7 @@ class TransformTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             repo = Path(td)
             subprocess.run(['git','init','-q',td],check=True)
+            p.git(repo, 'config', 'core.autocrlf', 'false')
             for rel, text in FIXTURE.items():
                 f = repo/rel; f.parent.mkdir(parents=True,exist_ok=True); f.write_bytes(text.encode())
             diff = p.make_diff(FIXTURE,p.transform(FIXTURE))
