@@ -121,7 +121,7 @@ Copy-Item -LiteralPath (Join-Path $Root 'THIRD-PARTY-NOTICES.md') -Destination (
 # Stage the one campaign UI and support data, not design screenshots, tests or cached run results.
 $Bench = Join-Path $Pkg 'benchmark-lab'
 New-Item -ItemType Directory $Bench | Out-Null
-foreach ($f in @('BenchmarkJson.cs','Campaign-Core.psm1','Campaign-Engine.psm1','CampaignGuard.cs','Diagnostics-Bridge.psm1','LocalHttp.cs','Run-Campaign.ps1','Runtime-Bridge.ps1','Start-BenchmarkLab.ps1','Start-BenchmarkLab.cmd','base-profile.json','SHA256SUMS.json','THIRD-PARTY-NOTICES.md','README.md')) {
+foreach ($f in @('BenchmarkJson.cs','Campaign-Core.psm1','Campaign-Engine.psm1','CampaignGuard.cs','Diagnostics-Bridge.psm1','LocalHttp.cs','Run-Campaign.ps1','Research-Policy.psm1','Runtime-Bridge.ps1','Start-BenchmarkLab.ps1','Start-BenchmarkLab.cmd','base-profile.json','SHA256SUMS.json','THIRD-PARTY-NOTICES.md','README.md')) {
     Copy-Item -LiteralPath (Join-Path $Root ('benchmark-lab/'+$f)) -Destination $Bench
 }
 foreach ($d in @('web','bank')) { Copy-Item -LiteralPath (Join-Path $Root ('benchmark-lab/'+$d)) -Destination $Bench -Recurse }

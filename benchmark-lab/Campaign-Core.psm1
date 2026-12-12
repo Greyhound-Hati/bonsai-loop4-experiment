@@ -39,7 +39,7 @@ function Confirm-BdbKit {
         $hashes.Add($row.path,$row.sha256)
     }
     # Manifest is integrity evidence, not a publisher signature. Workflows may be relocated by Hati.
-    $required=@('BenchmarkJson.cs','Campaign-Core.psm1','Campaign-Engine.psm1','CampaignGuard.cs','Diagnostics-Bridge.psm1','LocalHttp.cs','Run-Campaign.ps1','Runtime-Bridge.ps1','Start-BenchmarkLab.ps1','bank/diagnostic-v1.json','web/app.js','web/index.html','web/style.css','../diagnostics-package/examples/diagnostics-settings.json','../research-r2/research_ext/candidates.json')
+    $required=@('BenchmarkJson.cs','Campaign-Core.psm1','Campaign-Engine.psm1','CampaignGuard.cs','Diagnostics-Bridge.psm1','LocalHttp.cs','Run-Campaign.ps1','Research-Policy.psm1','Runtime-Bridge.ps1','Start-BenchmarkLab.ps1','bank/diagnostic-v1.json','web/app.js','web/index.html','web/style.css','../diagnostics-package/examples/diagnostics-settings.json','../research-r2/research_ext/candidates.json')
     # Parent runtime package verifies canonical profiles in the packaged layout.
     $required+=@(Get-ChildItem -LiteralPath (Join-Path (Split-Path -Parent $script:HomeDir) 'profiles') -File -Filter '*.json'|ForEach-Object{'../profiles/'+$_.Name})
     foreach($name in $required){

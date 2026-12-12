@@ -4,7 +4,7 @@ import argparse, hashlib, json
 ROOT=Path(__file__).resolve().parents[1]
 LAB=ROOT/'benchmark-lab'
 REQUIRED=('BenchmarkJson.cs','Campaign-Core.psm1','Campaign-Engine.psm1','CampaignGuard.cs',
-          'Diagnostics-Bridge.psm1','LocalHttp.cs','Run-Campaign.ps1','Runtime-Bridge.ps1',
+          'Diagnostics-Bridge.psm1','LocalHttp.cs','Run-Campaign.ps1','Research-Policy.psm1','Runtime-Bridge.ps1',
           'Start-BenchmarkLab.ps1','bank/diagnostic-v1.json','web/app.js','web/index.html','web/style.css',
           '../diagnostics-package/examples/diagnostics-settings.json','../research-r2/research_ext/candidates.json')
 names=sorted(set(REQUIRED)|{'../profiles/'+p.name for p in (ROOT/'profiles').glob('*.json')})

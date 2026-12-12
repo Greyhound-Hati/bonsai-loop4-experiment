@@ -37,6 +37,7 @@ jobs:
           ./scripts/test-windows.ps1
           ./benchmark-lab/tests/test-host.ps1
           ./benchmark-lab/tests/test-loopback.ps1
+          ./benchmark-lab/tests/test-research-integration.ps1
   windows-ui-source:
     runs-on: windows-2022
     steps:

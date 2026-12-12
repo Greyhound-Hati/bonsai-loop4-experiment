@@ -1,0 +1,17 @@
+# R2 source integration and live gates
+
+Original acceptance and feature contracts are [retained here](../../research-r2/docs/IMPLEMENTATION.md), especially §§1.2–1.3, 2–6 and 9. These are source-development checks, not permission to run inference or evidence that a specific path executed. The baseline uses the same one-request worker exchange. The adapter uses stubs; live R2 profile input still fails closed, and no UI candidate is enabled.
+
+| Candidates | Host-level source implemented | Remaining before live use |
+|---|---|---|
+| S00–S09 sampler | Allowlisted overlays, numeric/range/headroom checks, immutable reference and rejection of request echo as effective evidence. | Observe actual runtime sampler fields and chain/backend/shortlist in authoritative execution/diagnostics; bind to exact build/model/endpoint. No claims of quality or speed. |
+| O01 schema | Public schema adapter and bounded structural validation, rejects conflicting tools/grammar and requires observed application. | Current bank stores prompts and expected values, not independently authored public schemas. Use public task metadata, never derive constraints from scoring values. Verify intended grammar applies to the actual answer, including thinking-mode compatibility. |
+| O02 format-only repair | Single retry with shared output ceiling, actual admission callback and elapsed budget, no tool replay, no repair on length/timeout/refusal; retained original and retry identities. | Eligible public schemas as above, wire approved live tokenization/campaign-disk admission, observe refusal and finish semantics in the exact endpoint. No automatic infrastructure retry or overnight enablement. |
+| T01/T02 evidence order | Lossless permutation of public named blocks anchored to exact original prompt, stable separators, cold-cache admission. | Existing contextual fixtures have positional anchors but no complete public named/relevance-tagged block manifest. Do not copy expected answers or infer relevance from them. |
+| T03 serial consensus | Public exact-integer extractor, fixed seeds and per-attempt caps from one output ceiling, first valid fallback, and preserved attempts. No hidden scorer in the adapter. | Explicitly label eligible public fixtures, bind live capability and full prompt/token/disk/deadline admission. Do not use for code/tool effects. Verify repeated actual generation cost before any overnight trial. |
+| H01–H03 threads | The work package’s tested startup planning and bounds remain in source. | Observe exact binary flag application and detected logical CPU count, preserving matched deterministic parity before enabling. No affinity, clocks or global changes. |
+| K00–K03 rotation/calibration | Pinned build staging option and original corpus/bias/hash/schema tests retained. | Owner-approved corpus and supervised execution on the unlooped pinned checkpoint, artifact/dimensions/basis/rotation validation and paired native evidence. |
+| K04–K09 precision pairs | Original default and gated selective CUDA pair definitions plus pure payload estimate. | Actual compiled pair list and correct CUDA dispatch/offload with no CPU fallback or numerical/context regression. |
+| K10–K11 bounded FP16 prefill | Design and validated configuration planning retained. | Observe eligible/executed path, requested cell limit, unchanged decode mode, actual temporary allocation and guard margins. |
+
+GPU-specific permissions and qualified evidence are not inferred from a compile, a source parser, or stub metadata. No final release build is enabled here.

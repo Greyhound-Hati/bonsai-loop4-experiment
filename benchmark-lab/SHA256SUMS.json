@@ -205,11 +205,11 @@
   },
   {
     "path": "Campaign-Core.psm1",
-    "sha256": "7f8fcdc7f8301b2aea63c19135771ca3db39c4633cef1e2fcb93b1f8f3121f78"
+    "sha256": "93db81f606a335c1b5c2879eaeddbe0e011e06cb542b0192c65629fc98f8f71e"
   },
   {
     "path": "Campaign-Engine.psm1",
-    "sha256": "42e8f8012c722c800ec90a11fb854cd18af21084af11f6de68da84d8b51679f8"
+    "sha256": "b98a2c0b91fd8cbad83529276bee8ff8735461410dd3234843642285279e4781"
   },
   {
     "path": "CampaignGuard.cs",
@@ -222,6 +222,10 @@
   {
     "path": "LocalHttp.cs",
     "sha256": "9c2bf8781258fa606fffdfa8d0d00ea73fee0984b10501675a74d31f970c83be"
+  },
+  {
+    "path": "Research-Policy.psm1",
+    "sha256": "e0411695bd01b84e74cb5956f9e5dbfa90517f80c2ea5c88c0b205b7c44c77b5"
   },
   {
     "path": "Run-Campaign.ps1",

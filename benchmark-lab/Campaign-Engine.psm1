@@ -2,6 +2,7 @@
 Set-StrictMode -Version 2
 $ErrorActionPreference='Stop'
 $script:Utf8=[Text.UTF8Encoding]::new($false)
+Import-Module (Join-Path $PSScriptRoot 'Research-Policy.psm1')
 # Fixed raw token fixtures can be reused across profiles of the verified same checkpoint.
 $script:RawTokenCache=@{}
 function Assert-BdbActive($Guard,$Session){
@@ -100,12 +101,21 @@ function Get-BdbWorkload($Item,$Profile,$Settings,$Session,$Guard,$Samples,[int]
     if($Settings.thinking -eq 'direct'){$payload.chat_template_kwargs=$kwargs}
     return [pscustomobject]@{endpoint='v1/chat/completions';payload=$payload;expected=$expected;raw_count=$null;fixed_gen=$null;cache=$false;cap=$cap;prompt_hash=(Get-LabHash (Convert-BdbJson $messages))}
 }
+function Invoke-BdbCaseExchange($Work,[int]$Timeout,[scriptblock]$Send,[scriptblock]$Admit=$null,$QualifiedPolicy=$null,[scriptblock]$Observe=$null){
+    # The worker does not yet create a live QualifiedPolicy. Host tests use this
+    # exact exchange path with stubs; the existing normal send is unchanged.
+    Invoke-BdbR2Request $Work $Timeout $Send $Admit $QualifiedPolicy $Observe
+}
 function Invoke-BdbCase($Item,$Profile,$Settings,$Session,$Guard,$Samples,[int]$Repeat,[string]$Phase){
     $row=[pscustomobject][ordered]@{schema_version=2;speculation_type=$Profile.speculation.type;thinking_mode=$Settings.thinking;reasoning_budget=$Profile.reasoning.budget;semantic_correct=$null;format_only=$null;cache_reused=$null;request_id=('req-'+[guid]::NewGuid().ToString('N'));test_id=$Item.id;pair_key=($Item.id+'|'+$Repeat+'|'+($Settings.seed+$Repeat-1));suite=$Item.suite;category=$Item.category;pair_type=$(Get-BdbValue (Get-BdbValue $Item 'case') 'pair_type');variant=$Item.variant;repeat=$Repeat;phase=$Phase;seed=$Settings.seed+$Repeat-1;target=$Item.target;status='error';error=$null;duration_ms=$null;prompt_n=$null;cache_n=$null;prompt_ms=$null;predicted_n=$null;predicted_ms=$null;prompt_tps=$null;decode_tps=$null;spec_proposed=$null;spec_accepted=$null;finish_reason=$null;reasoning_chars=$null;reasoning_tokens_estimate=$null;correct=$null;score_reason=$null;output_cap=$null;context_tokens=$null;prompt_hash=$null;request_hash=$null;response_hash=$null;transcript_ref=$null;transcript_status='none';output_sha256=$null;started_utc=[DateTime]::UtcNow.ToString('o')}
     $transcript=$null;$fatal=$false
     try{
+        Require-BdbR2ProfileGate $Profile
         $w=Get-BdbWorkload $Item $Profile $Settings $Session $Guard $Samples $Repeat;$row.output_cap=$w.cap;$row.prompt_hash=$w.prompt_hash
-        $r=Send-Bdb $Session $Guard $w.endpoint $w.payload $Settings.timeout_seconds $Samples;$row.duration_ms=$r.duration_ms;$row.request_hash=$r.request_hash;$row.response_hash=$r.response_hash;$o=$r.data;$tim=$o.timings
+        $send={param($ep,$payload,$seconds) Send-Bdb $Session $Guard $ep $payload $seconds $Samples}.GetNewClosure()
+        $exchange=Invoke-BdbCaseExchange $w $Settings.timeout_seconds $send
+        if($exchange.Error){throw $exchange.Error}
+        $r=$exchange.Selected;$row.duration_ms=$r.duration_ms;$row.request_hash=$r.request_hash;$row.response_hash=$r.response_hash;$o=$r.data;$tim=$o.timings
         foreach($pair in @(@('prompt_n','prompt_n'),@('cache_n','cache_n'),@('prompt_ms','prompt_ms'),@('predicted_n','predicted_n'),@('predicted_ms','predicted_ms'),@('prompt_tps','prompt_per_second'),@('decode_tps','predicted_per_second'),@('spec_proposed','draft_n'),@('spec_accepted','draft_n_accepted'))){$row.($pair[0])=Get-BdbValue $tim $pair[1]}
         if($null -eq $row.prompt_n -or $null -eq $row.predicted_n -or $null -eq $row.cache_n){throw 'Missing pinned API timings counters'}
         foreach($field in @('prompt_n','predicted_n','cache_n','prompt_ms','predicted_ms','prompt_tps','decode_tps')){
