@@ -62,3 +62,54 @@ jobs:
             .build-work/package/source.patch
           if-no-files-found: error
           retention-days: 7
+      - name: Seal runtime ZIP for restricted retention
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = Resolve-Path '.build-work/package'
+          $openssl = Join-Path $env:ProgramFiles 'Git/usr/bin/openssl.exe'
+          if (-not (Test-Path -LiteralPath $openssl -PathType Leaf)) {
+            $openssl = (Get-Command openssl.exe -ErrorAction Stop).Source
+          }
+          $cert = Join-Path (Resolve-Path '.build-work') 'V1-retention-cert.pem'
+          @'
+          -----BEGIN CERTIFICATE-----
+          MIIEPzCCAqegAwIBAgIUGF0Ep43SzK4piVjfQUEwmroEX/QwDQYJKoZIhvcNAQEL
+          BQAwLzEtMCsGA1UEAwwkQm9uc2FpIFYxIHJlc3RyaWN0ZWQgYnVpbGQgcmV0ZW50
+          aW9uMB4XDTI2MTIxMjEzMDM1NVoXDTI2MTIxOTEzMDM1NVowLzEtMCsGA1UEAwwk
+          Qm9uc2FpIFYxIHJlc3RyaWN0ZWQgYnVpbGQgcmV0ZW50aW9uMIIBojANBgkqhkiG
+          9w0BAQEFAAOCAY8AMIIBigKCAYEAkq6Bs7Ad/n4CkRCH7zlWlImukn5xPUcI9ttH
+          9PSkw2RHTFGPZcQ/EXeGvnYCJbyBh9VVSCFDKXS3AcqhTvCLVAx3FN1W3H7M/eUg
+          1aCmcqrUEa0SHpgXI0NYiTbRAC38hWDNz5Wwq0nil9QmkZrJEBMiTDpyeC7fckIz
+          ol+27ogfW0m0IPo21X24pcxLV8Oq8mWyOkI3nKobgf6Lpcs80ren14rpaD/bVEO8
+          lE4R0kbUOe6FFcG8MAVqZ8EmTkcy6aTk0If2XXjr+CAuCoPtDhUIkZxymGmhTVSS
+          2x4w/k+QCoxuWxn+ZTNyUHGGreBKH7mcFFIwQcPCJdt6ZM/pzixSBrtHRp0hb/sr
+          pmimi4swpAMEWEDCHay+xRxBpWltpaEOyBZy/pvQDnSZguO5A4iLRY7Y9IFC5BVz
+          YScbnPaFG88WCX5dHol+PR9IZ+QLGR+eVGUjl78Uf2gxnvOughB0AbQvMJywNr+N
+          t8TfAxRrOX74lZSvGKVLYNiMCsapAgMBAAGjUzBRMB0GA1UdDgQWBBRuKVSfGSHb
+          29FSOqh/A9toDCO3CjAfBgNVHSMEGDAWgBRuKVSfGSHb29FSOqh/A9toDCO3CjAP
+          BgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBgQBS7nPkTQjri12qtsx4
+          B96RHWMWS4+3dKa6gWdBlP6mOoOgxWclzRrQAQ10xp/IddRh/esucEj7DZimRUmU
+          y6uE0H4HCSSe9LzjEgSupsAaDFZIKR7emDQVr0LM21oaj37gfrezb0LPq7a7hDLe
+          cytBRxv4y+vHM0rJt5KaJsAEgmq0D0cKdRNXodMVJmmeAIj+qVj3CGmDDkHn0c3W
+          BwfZAKQ59OcgL9R3jONXRkw0SEYspLJwRXQ5pG3d2Q+sKhanQKnrv+rwQ1LfwoLV
+          Ztd2ZafqPmGpdqcVkPgrBG7P8hAAXSstsbb+mHRaSx7+FU2BJUllz8Qq6V5fLlLC
+          mk5B0RMlpGCWdcTQTTi8csSelgWZ6xR1u6oguItH3mcYyHJZLutnXYhRS0Q61KwW
+          ObZMjFwj8/boOR72AQqUqccWH/CLjHVnjZ62M/zxhLZXpXqlGXoTaKdww6HhP0mV
+          StD9gI1M4CVL6NJLUKMFBtSlg32xKjdYMpvKjf+objpfctk=
+          -----END CERTIFICATE-----
+          '@ | Set-Content -LiteralPath $cert -Encoding ascii
+          $zip = Join-Path (Resolve-Path '.build-work') 'Bonsai-Runtime-V1.zip'
+          Compress-Archive -Path (Join-Path $package '*') -DestinationPath $zip -CompressionLevel Optimal
+          if (-not (Test-Path -LiteralPath $zip -PathType Leaf)) { throw 'Runtime ZIP missing' }
+          Get-FileHash -LiteralPath $zip -Algorithm SHA256 | Format-List
+          $sealed = "$zip.cms"
+          & $openssl cms -encrypt -binary -aes-256-gcm -in $zip -outform DER -out $sealed $cert
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $sealed -PathType Leaf)) { throw 'Restricted retention failed' }
+      - name: Retain encrypted package (private key not in GitHub)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Bonsai-Runtime-V1-restricted-retention
+          path: .build-work/Bonsai-Runtime-V1.zip.cms
+          if-no-files-found: error
+          retention-days: 7
