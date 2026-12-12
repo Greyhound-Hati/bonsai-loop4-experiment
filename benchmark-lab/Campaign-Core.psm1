@@ -28,17 +28,25 @@ function Read-BdbJson([string]$Path,[long]$MaxBytes=32MB){
     $raw=Read-BdbText $Path $MaxBytes;[BonsaiBenchmark.JsonGuard]::Check($raw);ConvertFrom-Json -InputObject $raw
 }
 function Confirm-BdbKit {
-    $manifest=@(Read-BdbJson (Join-Path $script:HomeDir 'SHA256SUMS.json'))
+    # PowerShell 5.1 emits ConvertFrom-Json arrays as one pipeline object.
+    # Assign it directly before iterating; @() here nests the array and lets
+    # PowerShell's member enumeration turn all row hashes into one value.
+    $manifest=Read-BdbJson (Join-Path $script:HomeDir 'SHA256SUMS.json')
+    $hashes=[Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+    foreach($row in $manifest){
+        if($row.path -isnot [string] -or $row.sha256 -isnot [string] -or $row.sha256 -cnotmatch '^[a-f0-9]{64}$'){throw 'Invalid kit manifest row'}
+        if($hashes.ContainsKey($row.path)){throw "Duplicate kit manifest path: $($row.path)"}
+        $hashes.Add($row.path,$row.sha256)
+    }
     # Manifest is integrity evidence, not a publisher signature. Workflows may be relocated by Hati.
     $required=@('BenchmarkJson.cs','Campaign-Core.psm1','Campaign-Engine.psm1','CampaignGuard.cs','Diagnostics-Bridge.psm1','LocalHttp.cs','Run-Campaign.ps1','Runtime-Bridge.ps1','Start-BenchmarkLab.ps1','bank/diagnostic-v1.json','web/app.js','web/index.html','web/style.css','../diagnostics-package/examples/diagnostics-settings.json','../research-r2/research_ext/candidates.json')
     # Parent runtime package verifies canonical profiles in the packaged layout.
     $required+=@(Get-ChildItem -LiteralPath (Join-Path (Split-Path -Parent $script:HomeDir) 'profiles') -File -Filter '*.json'|ForEach-Object{'../profiles/'+$_.Name})
     foreach($name in $required){
-        $entry=@($manifest|Where-Object{$_.path -ceq $name})
-        if($entry.Count -ne 1){throw "Missing or ambiguous kit manifest entry: $name"}
+        if(!$hashes.ContainsKey($name)){throw "Missing kit manifest entry: $name"}
         $path=Join-Path $script:HomeDir $name
         Assert-LabPath $path
-        $expected=[string]$entry[0].sha256
+        $expected=$hashes[$name]
         $actual=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
         if($actual -cne $expected){throw "Kit file hash mismatch: $name; expected=$expected, actual=$actual, bytes=$((Get-Item -LiteralPath $path).Length)"}
     }
