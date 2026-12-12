@@ -194,7 +194,10 @@ function New-BdbPlan($s){
 function Test-BdbJsonEqual($a,$b){
     if($null -eq $a -or $null -eq $b){return ($null -eq $a -and $null -eq $b)}
     if($a -is [pscustomobject] -and $b -is [pscustomobject]){
-        $ak=@($a.PSObject.Properties.Name);$bk=@($b.PSObject.Properties.Name);if($ak.Count -ne $bk.Count){return $false}
+        # Strict mode does not support member enumeration of an empty object.
+        $ak=@(foreach($prop in $a.PSObject.Properties){$prop.Name})
+        $bk=@(foreach($prop in $b.PSObject.Properties){$prop.Name})
+        if($ak.Count -ne $bk.Count){return $false}
         foreach($k in $bk){if($k -cnotin $ak -or !(Test-BdbJsonEqual $a.$k $b.$k)){return $false}};return $true
     }
     if($a -is [array] -or $b -is [array]){if($a -isnot [array] -or $b -isnot [array] -or $a.Count -ne $b.Count){return $false};for($i=0;$i -lt $a.Count;$i++){if(!(Test-BdbJsonEqual $a[$i] $b[$i])){return $false}};return $true}
